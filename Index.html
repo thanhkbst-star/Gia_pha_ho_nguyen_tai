@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gia Phả Điện Tử Họ Nguyễn Tài - Dương Cốc, Quốc Oai</title>
+<style>
+  :root {
+    --primary: #8B1E1E;
+    --primary-dark: #5e1111;
+    --gold: #C59B27;
+    --bg: #FAF6F0;
+    --card-bg: #FFFFFF;
+    --text: #2C221E;
+    --border: #E2D5C3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #FFF8E7;
+    text-align: center;
+    padding: 28px 16px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  header h1 {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  header p { font-size: 0.95rem; opacity: 0.92; }
+  .toolbar {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tab-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-add { background: #1E7E34; color: #fff; }
+  .btn-add:hover { background: #166127; }
+  .btn-export { background: var(--gold); color: #221700; }
+  .btn-export:hover { background: #b0881e; }
+  .btn-reset { background: #6c757d; color: #fff; }
+  .btn-edit { background: #0069D9; color: #fff; padding: 5px 10px; font-size: 0.82rem; }
+  .btn-del { background: #DC3545; color: #fff; padding: 5px 10px; font-size: 0.82rem; }
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .card h2 {
+    color: var(--primary);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .filter-bar input, .filter-bar select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #fff;
+  }
+  .filter-bar input { flex: 1; min-width: 220px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 0.92rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #F3E9DC;
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+  tr:nth-child(even) { background: #FCF9F5; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #EFE4D4;
+    color: var(--primary-dark);
+  }
+  .preface-text {
+    white-space: pre-line;
+    font-size: 1rem;
+    color: #3a2e28;
+  }
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .modal h3 {
+    color: var(--primary);
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  .form-group { margin-bottom: 12px; }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #222;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 2000;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 768px) {
+    th, td { padding: 8px; font-size: 0.85rem; }
+    .action-cell { display: flex; flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="hdr-title">GIA PHẢ ĐIỆN TỬ: HỌ NGUYỄN TÀI</h1>
+  <p id="hdr-address">Thôn Dương Cốc, Xã Đồng Quang, Huyện Quốc Oai, Tỉnh Hà Tây</p>
+  <p id="hdr-meta" style="font-size:0.85rem; margin-top:4px;">Ngày lập phả gốc: Ngày 01/11 năm Kỷ Dậu (09/12/1969) • Trưởng họ lập phả: Ông Nguyễn Tài Mến</p>
+</header>
+
+<div class="toolbar">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-members', this)">🌳 Phả Hệ Các Đời</button>
+    <button class="tab-btn" onclick="switchTab('tab-death', this)">📅 Lịch Giỗ Tổ Tiên</button>
+    <button class="tab-btn" onclick="switchTab('tab-graves', this)">🪦 Mộ Địa Gò Đồng Đồng</button>
+    <button class="tab-btn" onclick="switchTab('tab-intro', this)">📜 Lời Tựa &amp; Di Chúc</button>
+  </div>
+  <div class="actions">
+    <button class="btn btn-add" onclick="openMemberModal()">+ Thêm thành viên</button>
+    <button class="btn btn-export" onclick="exportUpdatedHTML()">💾 Tải file đã lưu (.html)</button>
+    <button class="btn btn-reset" onclick="resetData()">↺ Khôi phục gốc</button>
+  </div>
+</div>
+
+<div class="container">
+  <!-- TAB 1: PHẢ HỆ -->
+  <div id="tab-members" class="section active">
+    <div class="card">
+      <h2>Danh Sách Thành Viên &amp; Các Đời</h2>
+      <div class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Tìm theo tên, hiệu, vợ/chồng, ghi chú..." oninput="renderMembers()">
+        <select id="branchFilter" onchange="renderMembers()">
+          <option value="">Tất cả các chi</option>
+          <option value="Nguồn cội chung">Nguồn cội chung (Đời 1 - 5)</option>
+          <option value="Chi Giáp">Chi Giáp</option>
+          <option value="Chi Ất">Chi Ất</option>
+        </select>
+        <select id="genFilter" onchange="renderMembers()">
+          <option value="">Tất cả các đời</option>
+          <option value="Đời 1">Đời 1</option>
+          <option value="Đời 2">Đời 2</option>
+          <option value="Đời 3">Đời 3</option>
+          <option value="Đời 4">Đời 4</option>
+          <option value="Đời 5">Đời 5</option>
+          <option value="Đời 6">Đời 6</option>
+          <option value="Đời 7">Đời 7</option>
+          <option value="Đời 8">Đời 8</option>
+          <option value="Đời 9">Đời 9</option>
+          <option value="Đời 10">Đời 10</option>
+          <option value="Đời 11">Đời 11</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:95px;">Đời / Chi</th>
+              <th style="width:22%;">Họ tên &amp; Hiệu</th>
+              <th style="width:22%;">Phối ngẫu (Vợ / Chồng)</th>
+              <th style="width:110px;">Ngày giỗ (ÂL)</th>
+              <th>Con cái &amp; Ghi chú</th>
+              <th style="width:115px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="membersBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: LỊCH GIỖ -->
+  <div id="tab-death" class="section">
+    <div class="card">
+      <h2>Tổng Hợp Ngày Giỗ Tổ Tiên (Tự động cập nhật từ Phả hệ)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:130px;">Ngày giỗ (ÂL)</th>
+              <th>Danh xưng / Họ tên</th>
+              <th>Đời / Chi</th>
+              <th>Nơi an táng / Ghi chú</th>
+            </tr>
+          </thead>
+          <tbody id="deathBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MỘ ĐỊA -->
+  <div id="tab-graves" class="section">
+    <div class="card">
+      <h2>
+        <span>Sơ Đồ Mộ Địa Tại Gò Đồng Đồng</span>
+        <button class="btn btn-add" onclick="openGraveModal()">+ Thêm vị trí mộ</button>
+      </h2>
+      <p style="margin-bottom:14px; font-style:italic; color:#555;">Vị trí: Thửa ruộng hình chữ nhật cao nhất gò Đồng Đồng, thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây (mặt hướng Đông nhìn ra đường Yên Nội xuống Đồng Lác, lưng tựa hướng Tây).</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:120px;">Số ngôi mộ</th>
+              <th>Phần mộ của cụ / ông bà</th>
+              <th>Ghi chú</th>
+              <th style="width:115px;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="gravesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: LỜI TỰA & DI CHÚC -->
+  <div id="tab-intro" class="section">
+    <div class="card">
+      <h2>
+        <span>Lời Tựa &amp; Lời Di Chúc</span>
+        <button class="btn btn-edit" onclick="openIntroModal()">✎ Chỉnh sửa nội dung</button>
+      </h2>
+      <h3 style="color:var(--primary-dark); margin-bottom:8px;">1. Lời Tựa (Lập năm Kỷ Dậu - 1969)</h3>
+      <div id="prefaceDisplay" class="preface-text" style="margin-bottom:20px;">Tưởng nghe khẩu truyền Họ Nguyễn Tài, thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây, trước có Gia Phả tinh bằng chữ Hán, chép ghi rành rõ, từ xưa để lại không may trung gian thất lạc. Gia Phả duy còn nguyên một quyển biên giỗ của Chi Giáp. Còn như Chi Ất (Tức chi nhà) chỉ còn khẩu truyền không có minh văn, ri lai, bút tích, nên không nhớ gốc nguồn từ đâu mà lại.
+
+Nay có ông Nguyễn Tài Trực là người tính hạnh, thuận hòa, lành hiền, phúc hậu, có lòng nhớ đến công đức của tổ tiên. Nên tưởng tượng, nước có ghi sử, nhà có phả chép, như cây có gốc, như nước có nguồn. Người ta phải có tổ tiên, gốc tích, nhớ ơn tiên tổ, công phu tu đức, gây dựng nên nhân.
+
+Vậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn Tài Mến và con trai là Nguyễn Tài Tuấn cùng gia tộc, chiếu theo tôn đồ thế thứ, tên tuổi tổ tiên, mồ mả giỗ tết, nội ngoại gần xa lập thành gia phả ghi chép tường minh để con cháu lưu truyền vĩnh viễn.</div>
+      <h3 style="color:var(--primary-dark); margin-bottom:8px;">2. Lời Di Chúc</h3>
+      <div id="willDisplay" class="preface-text">Nguyên hài cốt của họ Nguyễn Tài có 8 ngôi, mộ táng tại thửa ruộng như khẩu súng lục, gối đầu lên thửa ruộng vuông, hình chữ nhật cao nhất gò Đồng Đồng ở thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây (mặt hướng Đông nhìn ra đường Yên Nội xuống Đồng Lác, lưng tựa hướng Tây).</div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL THÀNH VIÊN -->
+<div id="memberModal" class="modal-backdrop">
+  <div class="modal">
+    <h3 id="memberModalTitle">Thêm Thành Viên Mới</h3>
+    <input type="hidden" id="mId">
+    <div class="form-group">
+      <label>Đời thứ *</label>
+      <select id="mGen">
+        <option value="Đời 1">Đời 1</option>
+        <option value="Đời 2">Đời 2</option>
+        <option value="Đời 3">Đời 3</option>
+        <option value="Đời 4">Đời 4</option>
+        <option value="Đời 5">Đời 5</option>
+        <option value="Đời 6">Đời 6</option>
+        <option value="Đời 7">Đời 7</option>
+        <option value="Đời 8">Đời 8</option>
+        <option value="Đời 9" selected="">Đời 9</option>
+        <option value="Đời 10">Đời 10</option>
+        <option value="Đời 11">Đời 11</option>
+        <option value="Đời 12">Đời 12</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Chi / Nhánh *</label>
+      <select id="mBranch">
+        <option value="Nguồn cội chung">Nguồn cội chung</option>
+        <option value="Chi Giáp">Chi Giáp</option>
+        <option value="Chi Ất" selected="">Chi Ất</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Họ tên, Tên hiệu, Năm sinh *</label>
+      <input type="text" id="mName" placeholder="VD: Ông Nguyễn Tài Thành (SN 1975)">
+    </div>
+    <div class="form-group">
+      <label>Phối ngẫu (Vợ / Chồng)</label>
+      <input type="text" id="mSpouse" placeholder="VD: Bà Nguyễn Thị ... (SN ...)">
+    </div>
+    <div class="form-group">
+      <label>Ngày giỗ (Âm lịch)</label>
+      <input type="text" id="mDeath" placeholder="VD: 15/08 ÂL">
+    </div>
+    <div class="form-group">
+      <label>Nơi an táng / Số ngôi mộ</label>
+      <input type="text" id="mGrave" placeholder="VD: Gò Đồng Đồng">
+    </div>
+    <div class="form-group">
+      <label>Danh sách con cái &amp; Tiểu sử / Ghi chú</label>
+      <textarea id="mNotes" rows="3" placeholder="Ghi tên các con, năm sinh, quê quán..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-reset" onclick="closeModal('memberModal')">Hủy</button>
+      <button class="btn btn-add" onclick="saveMember()">Lưu thông tin</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MỘ ĐỊA -->
+<div id="graveModal" class="modal-backdrop">
+  <div class="modal">
+    <h3 id="graveModalTitle">Thêm / Sửa Vị Trí Mộ</h3>
+    <input type="hidden" id="gIndex">
+    <div class="form-group">
+      <label>Số hiệu ngôi mộ *</label>
+      <input type="text" id="gNum" placeholder="VD: Ngôi 12">
+    </div>
+    <div class="form-group">
+      <label>Họ tên người an táng *</label>
+      <input type="text" id="gPerson" placeholder="VD: Ông Nguyễn Tài ...">
+    </div>
+    <div class="form-group">
+      <label>Ghi chú</label>
+      <input type="text" id="gNote" placeholder="VD: Đời 9 - Chi Ất">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-reset" onclick="closeModal('graveModal')">Hủy</button>
+      <button class="btn btn-add" onclick="saveGrave()">Lưu thông tin</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LỜI TỰA -->
+<div id="introModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>Chỉnh Sửa Thông Tin Chung &amp; Lời Tựa</h3>
+    <div class="form-group">
+      <label>Tiêu đề gia phả</label>
+      <input type="text" id="iTitle">
+    </div>
+    <div class="form-group">
+      <label>Địa chỉ gốc</label>
+      <input type="text" id="iAddress">
+    </div>
+    <div class="form-group">
+      <label>Lời tựa</label>
+      <textarea id="iPreface" rows="6"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Lời di chúc</label>
+      <textarea id="iWill" rows="4"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-reset" onclick="closeModal('introModal')">Hủy</button>
+      <button class="btn btn-add" onclick="saveIntro()">Lưu thay đổi</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">Đã lưu thay đổi!</div>
+
+<script id="embedded-data" type="application/json">{"intro":{"title":"GIA PHẢ ĐIỆN TỬ: HỌ NGUYỄN TÀI","address":"Thôn Dương Cốc, Xã Đồng Quang, Huyện Quốc Oai, Tỉnh Hà Tây","date":"Ngày 01 tháng 11 năm Kỷ Dậu (Âm lịch) – tức ngày 09/12/1969 (Dương lịch)","head":"Ông Nguyễn Tài Mến","preface":"Tưởng nghe khẩu truyền Họ Nguyễn Tài, thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây, trước có Gia Phả tinh bằng chữ Hán, chép ghi rành rõ, từ xưa để lại không may trung gian thất lạc. Gia Phả duy còn nguyên một quyển biên giỗ của Chi Giáp. Còn như Chi Ất (Tức chi nhà) chỉ còn khẩu truyền không có minh văn, ri lai, bút tích, nên không nhớ gốc nguồn từ đâu mà lại.\n\nNay có ông Nguyễn Tài Trực là người tính hạnh, thuận hòa, lành hiền, phúc hậu, có lòng nhớ đến công đức của tổ tiên. Nên tưởng tượng, nước có ghi sử, nhà có phả chép, như cây có gốc, như nước có nguồn. Người ta phải có tổ tiên, gốc tích, nhớ ơn tiên tổ, công phu tu đức, gây dựng nên nhân.\n\nVậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn Tài Mến và con trai là Nguyễn Tài Tuấn cùng gia tộc, chiếu theo tôn đồ thế thứ, tên tuổi tổ tiên, mồ mả giỗ tết, nội ngoại gần xa lập thành gia phả ghi chép tường minh để con cháu lưu truyền vĩnh viễn.","will":"Nguyên hài cốt của họ Nguyễn Tài có 8 ngôi, mộ táng tại thửa ruộng như khẩu súng lục, gối đầu lên thửa ruộng vuông, hình chữ nhật cao nhất gò Đồng Đồng ở thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây (mặt hướng Đông nhìn ra đường Yên Nội xuống Đồng Lác, lưng tựa hướng Tây)."},"members":[{"id":1,"gen":"Đời 1","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện)","spouse":"Cụ bà Nguyễn Thị Thuận (Giỗ 10/8 ÂL)","death":"05/04 ÂL","grave":"","notes":"Thủy tổ. Sinh con trai: Nguyễn Tài Thành."},{"id":2,"gen":"Đời 2","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Thành","spouse":"Cụ bà Nguyễn Quý Thị Đôn - Húy Long (Giỗ 13/9 ÂL)","death":"04/07 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Nghĩa."},{"id":3,"gen":"Đời 3","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Nghĩa (Hiệu Phúc Nghị)","spouse":"Cụ bà Nguyễn Quý Thị Nhẫn - Hiệu Phúc Nhân (Giỗ 15/11 ÂL)","death":"Chưa rõ","grave":"","notes":"Sinh con trai: Nguyễn Tài Tiệm."},{"id":4,"gen":"Đời 4","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Tiệm","spouse":"Cụ bà Nguyễn Quý Thị Thơm - Hiệu Tư Xum (Giỗ 08/10 ÂL)","death":"03/07 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Nhượng."},{"id":5,"gen":"Đời 5","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Nhượng (Hiệu Phúc Suy)","spouse":"Cụ bà Nguyễn Quý Thị Xương - Hiệu Rượu Trung (Giỗ 18/4 ÂL)","death":"18/10 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Kiêu."},{"id":6,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Tài Kiêu","spouse":"","death":"17/03 ÂL","grave":"","notes":"Trưởng chi thứ Nguyễn Tài Cờ phụng sự Chi Ất từ đời thứ 6."},{"id":7,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Quý Công Tài Lý","spouse":"Cụ bà Nguyễn Thị Tuấn","death":"27/07 ÂL","grave":"","notes":"Tiền nhân Chi Giáp."},{"id":8,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Quý Công Tài Tình","spouse":"Cụ bà Nguyễn Thị Phúc (Giỗ 27/3 ÂL); Vợ lẽ: Nguyễn Quý Thị Đẩu (Giỗ 15/5 ÂL)","death":"17/05 ÂL","grave":"","notes":"Bác họ Chi Giáp. Con gái: Nguyễn Thị Mùi (Giỗ 22/7 ÂL)."},{"id":9,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Tài Thái (Hiệu Thuần Thục)","spouse":"","death":"16/05 ÂL","grave":"","notes":"Bác họ Chi Giáp."},{"id":10,"gen":"Đời 6","branch":"Chi Giáp","name":"Các Bà Cô (Chi trưởng phụng sự)","spouse":"","death":"30/8, 10/4, 10/7, 29/9 ÂL","grave":"","notes":"Nguyễn Diệu Đạt (30/8), Hiệu Diệu Tĩnh (10/4), Nguyễn Thị Hảo (10/7), Nguyễn Thị Đỏ (10/7), Nguyễn Thị Đỏ (29/9)."},{"id":11,"gen":"Đời 6","branch":"Chi Giáp","name":"Nguyễn Tài Vuông & Nguyễn Tài Miện","spouse":"","death":"","grave":"","notes":"Con ông Nguyễn Quý Công Tài. Ông Vuông sinh bà Đồ Cả. Ông Miện sinh bà Phó Nhuế (sinh ông Nguyễn Đình Tân)."},{"id":12,"gen":"Đời 7","branch":"Chi Giáp","name":"Ông Nguyễn Tài Tiềm & Bà Nguyễn Thị Vuông","spouse":"Chồng bà Vuông: Ông Nguyễn Đa","death":"","grave":"","notes":"Con nuôi của ông Nguyễn Tài Vuông."},{"id":13,"gen":"Đời 8","branch":"Chi Giáp","name":"Các con ông Nguyễn Tài Tiềm","spouse":"","death":"","grave":"","notes":"3 con trai: Nguyễn Tài Tuyển, Nguyễn Tài Giao, Nguyễn Tài Tình. 2 con gái: Nguyễn Thị Ong (lấy ông Hai Lô), Nguyễn Thị Thịnh (lấy ông Ước)."},{"id":14,"gen":"Đời 6","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Ky (Hiệu Phúc Cơ)","spouse":"Cụ bà Nguyễn Quý Thị Chới (Giỗ 15/10 ÂL - Ngôi 01)","death":"18/10 ÂL","grave":"Bà Chới: Ngôi 01 Gò Đồng Đồng","notes":"Khởi tổ Chi Ất (con thứ 3 cụ Nhượng). Sinh 3 con: Nguyễn Tài Cờ, Nguyễn Thị Hai (giỗ 28/4, lấy ông Nguyễn Đình Mẫn), Nguyễn Tài Căn."},{"id":15,"gen":"Đời 7","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Cờ (Hiệu Phúc Miêu)","spouse":"Cụ bà Nguyễn Quý Thị ... (Giỗ 15/4 ÂL)","death":"08/12 ÂL","grave":"","notes":"Làm tới Phó quản (Thượng sĩ), tướng võ. Sinh 2 con gái: Nguyễn Thị Uông (lấy ông Nguyễn Trọng Niêm, sinh Nguyễn Trọng Tố) và Nguyễn Thị Phi."},{"id":16,"gen":"Đời 7","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Căn","spouse":"Cụ bà Nguyễn Quý Thị Ba (Giỗ 04/12 ÂL - Ngôi 08)","death":"18/01 ÂL","grave":"Ngôi 02 & 08 Gò Đồng Đồng","notes":"Sinh 4 con trai: Nguyễn Tài Thu, Nguyễn Tài Thường, Nguyễn Tài Trung, Nguyễn Tài Trực."},{"id":17,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Thu","spouse":"Bà Nguyễn Thị Nhớn (Giỗ 25/5 ÂL - Ngôi 04)","death":"28/03 ÂL","grave":"Ngôi 03 & 04 Gò Đồng Đồng","notes":"Bà Nhớn là con cụ Nguyễn Quang Chú. Sinh 1 con gái: Nguyễn Thị Tuyết."},{"id":18,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Thường","spouse":"Vợ cả: Nguyễn Thị Phái (12/11 - Ngôi 06); Vợ kế: Nguyễn Thị Ất (12/10 - Ngôi 11)","death":"12/10 ÂL","grave":"Ngôi 05, 06, 11 Gò Đồng Đồng","notes":"Bà Phái sinh 9 lần không nuôi được. Bà Ất sinh con trai duy nhất là Nguyễn Tài Mến (1947)."},{"id":19,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Trung","spouse":"Bà Nguyễn Thị Tẽo","death":"15/10 ÂL","grave":"","notes":"Sinh con gái: Nguyễn Thị Chính. Ông đi làm ăn trong Nam Kỳ; bà Tẽo tái giá với ông Nguyễn Văn Cam sinh ông Nguyễn Văn Bê."},{"id":20,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Trực","spouse":"Bà Nguyễn Thị Tùy (Giỗ 09/12 ÂL - Ngôi 07)","death":"02/07 ÂL","grave":"Ngôi 09 & 07 Gò Đồng Đồng","notes":"Bà Tùy con cụ Nguyễn Nhã Hách. Sinh 2 con trai: Nguyễn Tài Tuấn, Nguyễn Tài Mễ."},{"id":21,"gen":"Đời 9","branch":"Chi Ất","name":"Bà Nguyễn Thị Tuyết (SN 1938)","spouse":"Ông Nguyễn Quang Kiệm (SN 1938)","death":"","grave":"","notes":"Cư trú: 71/20 hẻm 71 Cộng Hòa, P.4, Q.Bình Thạnh, TP.HCM. Sinh 3 con gái: Nguyễn Thị Huệ/Liên (1960), Nguyễn Thị Thanh Hoàn (1976), Nguyễn Thị Xuân Hoài (1979)."},{"id":22,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Mến (SN 12/7/1947)","spouse":"Bà Nguyễn Thị Rỗi (SN 1950)","death":"12/12/2017 (25/10 Đinh Dậu)","grave":"","notes":"Trưởng họ. Bà Rỗi con cụ Nguyễn Nhã Nghĩa & Nguyễn Thị Nhàn. Sinh 4 con: Nguyễn Thị Thanh (1972), Nguyễn Tài Thành (1975), Nguyễn Thị Lan (1977), Nguyễn Thị Loan (1980)."},{"id":23,"gen":"Đời 9","branch":"Chi Ất","name":"Bà Nguyễn Thị Chính","spouse":"Chồng đầu: Nguyễn Hiền Kham (Liệt sĩ); Chồng sau: Nguyễn Tài Sổ","death":"","grave":"","notes":"Sinh 3 con gái với ông Sổ: Nguyễn Thị Quyên, Nguyễn Thị Xuyến, Nguyễn Thị Yên."},{"id":24,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Tuấn (SN 1940)","spouse":"Bà Nguyễn Thị Lý (SN 1937)","death":"","grave":"Quy hoạch Gò Đồng Đồng","notes":"Con trưởng ông Trực. Sinh 6 con: Nguyễn Thị Luyến (1959), Nguyễn Thị Uyên (1961), Nguyễn Thị Duyên (1964), Nguyễn Thị Tuyến (1966), Nguyễn Tài Lực (1969), Nguyễn Tài Hùng (1971)."},{"id":25,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Mễ (SN 1947)","spouse":"Bà Nguyễn Thị Nhung (Quê Thiệu Yên, Thiệu Hóa, Thanh Hóa)","death":"","grave":"","notes":"Con thứ ông Trực. Sinh 2 con trai: Nguyễn Tài Dũng (Nguyễn Đông Tùng), Nguyễn Tài Trí."},{"id":26,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Thành, sinh ngày 03/3/1975 (Con trai của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Khuất Thị Phương Hoan, sinh ngày 28/4/1975 (Con gái Ông Khuất Hữu Hạng & bà Nguyễn Thị Hồng ở thôn Bướm, xã Thọ Lộc, huyện Phúc Thọ, Hà Nội)","death":"","grave":"","notes":"* Các con:\n1- Nguyễn Hương Giang, sinh ngày 29/3/2001\n2- Nguyễn Ngọc Bích, sinh ngày 17/9/2003\n3- Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016\n* Tiểu sử:"},{"id":27,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Thanh, sinh ngày 22/02/1972 (Con gái lớn của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"","death":"","grave":"","notes":"Bà không lấy chồng, sống cùng bố, mẹ làm ruộng tại Thôn Dương Cốc"},{"id":28,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Lan, sinh ngày 09/11/1977 (Con gái thứ 2 của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Lê Hiền Chiến (Con trai thứ 2 ông Lê Hiền Khích và bà Nguyễn Thị Chắt ở xóm 2 thôn Dương Cốc)","death":"","grave":"","notes":"Sinh được 2 con trai là Lê Hiền Hiếu và Lê Hiền Nam"},{"id":29,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Loan, sinh ngày 25/8/1980 (Con gái thứ 3 của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Thiệu Đình Cường, sinh năm 1977, quê ở huyện Triệu Sơn, tỉnh Thanh Hoá","death":"","grave":"","notes":"Sinh được 01 người con trai là Thiệu Đình Thịnh và 01 con gái là Thiệu Hương"},{"id":30,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái lớn của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":31,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Ngọc Bích, sinh ngày 17/9/2003 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái thứ 2 của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":32,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con trai của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":33,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Luyến, sinh ngày.... tháng.... năm 1959 (Con gái lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Đình Trường, sinh ngày.... (Con của cụ Nguyễn Đình... và bà Nguyễn Thị....)","death":"","grave":"","notes":"Sinh được 2 người con trai là........"},{"id":34,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Uyên, sinh ngày.... tháng.... năm 1961 (Con gái thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Đình Cảnh, sinh ngày ....(con của cụ ông Nguyễn Đình... và bà Nguyễn Thị....","death":"","grave":"","notes":"Sinh được 01 người con là:.......... và 01 người con gái là:......."},{"id":35,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Duyên, sinh ngày.... tháng.... năm 1964 (Con gái thứ 3 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Nhà Bình, sinh.....(con của ông Nguyễn Nhã .... và bà Nguyễn Thị.....","death":"","grave":"","notes":"Sinh được 2 người con gái là:........"},{"id":36,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Tuyến, sinh ngày.... tháng.... năm 1966 (Con gái thứ 4 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn......( Con ông bà..... ở đâu......?)","death":"","grave":"","notes":"Sinh được 02 người con trai là:"},{"id":37,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Lực, sinh ngày.... tháng.... năm 1969 (Con trai lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Thị Thanh, sinh ..... (con gái của ông Nguyễn Khắc..... và bà Nguyễn Thị....)","death":"","grave":"","notes":"Sinh được 3 người con là: Nguyễn Tài Đức, Nguyễn Thanh Hà, Nguyễn Tài Hưng"},{"id":38,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Hùng, sinh ngày.... tháng.... năm 1971 (Con trai thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Thanh, sinh ngày...... (con của ai? ở đâu?)","death":"","grave":"","notes":"Sinh được mấy người con? tên gì?"},{"id":39,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Đông Tùng, sinh ngày.... tháng.... năm (Con lớn của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)","spouse":"Nguyễn Thị......., sinh ngày....... (con ai? ở đâu?","death":"","grave":"","notes":"Sinh được mấy người con? ở đâu?"},{"id":40,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Trí, sinh ngày.... tháng.... năm (Con trai thứ 2 của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)","spouse":"Nguyễn Thị....., sinh ngày.... (con của ai? ở đâu)","death":"","grave":"","notes":"Sinh được mấy người con, tên gì, đang ở đâu?"},{"id":41,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Đức, sinh ngày.... (con trai lớn của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"Nguyễn Thị Ngọc, sinh ngày........(con nhà ai, ở đâu)","death":"","grave":"","notes":"Sinh được 3 người con là: Nguyễn Thị Thỏ, Nguyễn Thị Sóc và Nguyễn Tài...."},{"id":42,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Thanh Hà, sinh ngày..... (con gái của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"","death":"","grave":"","notes":"Đang ê"},{"id":43,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Hưng, sinh ngày.....(con trai thứ 2 của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"","death":"","grave":"","notes":""},{"id":44,"gen":"Đời 12","branch":"Chi Ất","name":"Nguyễn Tài......, sinh ngày..... (con trai của Ông Nguyễn Tài Đức và bà Nguyễn Thị Ngọc)","spouse":"","death":"","grave":"","notes":""}],"graves":[{"num":"Ngôi 01","person":"Cụ bà Nguyễn Quý Thị Chới","note":"Vợ cụ Nguyễn Tài Ky (Đời 6)"},{"num":"Ngôi 02","person":"Cụ ông Nguyễn Quý Công Tài Căn","note":"Đời 7 - Chi Ất"},{"num":"Ngôi 03","person":"Ông Nguyễn Tài Thu","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 04","person":"Bà Nguyễn Thị Nhớn","note":"Vợ ông Nguyễn Tài Thu"},{"num":"Ngôi 05","person":"Ông Nguyễn Tài Thường","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 06","person":"Bà Nguyễn Thị Phái","note":"Vợ cả ông Nguyễn Tài Thường"},{"num":"Ngôi 07","person":"Bà Nguyễn Thị Tùy","note":"Vợ ông Nguyễn Tài Trực"},{"num":"Ngôi 08","person":"Cụ bà Nguyễn Quý Thị Ba","note":"Vợ cụ Nguyễn Tài Căn"},{"num":"Ngôi 09","person":"Ông Nguyễn Tài Trực","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 10","person":"Bà Nguyễn Thị Ất","note":"Vợ kế ông Nguyễn Tài Thường"},{"num":"Ngôi 11","person":"Nguyễn Tài Mến","note":"Đời thứ 9 - chi Ất, con trai cụ Nguyễn Tài Thường & bà Nguyễn Thị Ất"},{"num":"Ngôi số 12","person":"Ông Nguyễn Tài Tuấn","note":"Con trai cụ Nguyễn Tài Trực và bà Nguyễn Thị Tuỳ"},{"num":"Ngôi số 13","person":"Cụ bà: Nguyễn Thị Lý","note":"Vợ ông Nguyễn Tài Tuấn (Nguyễn Tài Khí)"}]}</script>
+<script>
+  const STORAGE_KEY = 'gia_pha_nguyen_tai_v1';
+  const defaultData = JSON.parse(document.getElementById('embedded-data').textContent);
+  let appData = loadData();
+
+  function loadData() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultData));
+  }
+
+  function persistData(msg = 'Đã lưu thay đổi vào trình duyệt!') {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    } catch (e) {}
+    renderAll();
+    showToast(msg);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/[&<>'"]/g, tag => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[tag]));
+  }
+
+  function renderAll() {
+    document.getElementById('hdr-title').textContent = appData.intro.title;
+    document.getElementById('hdr-address').textContent = appData.intro.address;
+    document.getElementById('prefaceDisplay').textContent = appData.intro.preface;
+    document.getElementById('willDisplay').textContent = appData.intro.will;
+    renderMembers();
+    renderDeathTable();
+    renderGraves();
+  }
+
+  function renderMembers() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const bFilter = document.getElementById('branchFilter').value;
+    const gFilter = document.getElementById('genFilter').value;
+    const tbody = document.getElementById('membersBody');
+    tbody.innerHTML = '';
+
+    const filtered = appData.members.filter(m => {
+      if (bFilter && m.branch !== bFilter) return false;
+      if (gFilter && m.gen !== gFilter) return false;
+      if (q) {
+        const hay = `${m.gen} ${m.branch} ${m.name} ${m.spouse} ${m.death} ${m.grave} ${m.notes}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:#777;">Không tìm thấy thành viên phù hợp.</td></tr>';
+      return;
+    }
+
+    filtered.forEach(m => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${escapeHTML(m.gen)}</strong><br><span class="badge">${escapeHTML(m.branch)}</span></td>
+        <td><strong>${escapeHTML(m.name)}</strong></td>
+        <td>${escapeHTML(m.spouse) || '<span style="color:#999">—</span>'}</td>
+        <td>${escapeHTML(m.death) || '<span style="color:#999">—</span>'}</td>
+        <td>
+          ${m.grave ? `<div><em>Mộ phần: ${escapeHTML(m.grave)}</em></div>` : ''}
+          <div>${escapeHTML(m.notes)}</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(${m.id})">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(${m.id})">✕ Xóa</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderDeathTable() {
+    const tbody = document.getElementById('deathBody');
+    tbody.innerHTML = '';
+    const withDeath = appData.members.filter(m => m.death && m.death !== 'Chưa rõ');
+    withDeath.forEach(m => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${escapeHTML(m.death)}</strong></td>
+        <td><strong>${escapeHTML(m.name)}</strong>${m.spouse ? `<br><small>Phối ngẫu: ${escapeHTML(m.spouse)}</small>` : ''}</td>
+        <td>${escapeHTML(m.gen)} (${escapeHTML(m.branch)})</td>
+        <td>${escapeHTML(m.grave || m.notes)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderGraves() {
+    const tbody = document.getElementById('gravesBody');
+    tbody.innerHTML = '';
+    appData.graves.forEach((g, idx) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${escapeHTML(g.num)}</strong></td>
+        <td>${escapeHTML(g.person)}</td>
+        <td>${escapeHTML(g.note)}</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(${idx})">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(${idx})">✕ Xóa</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  // Member CRUD
+  function openMemberModal(id = null) {
+    document.getElementById('memberModalTitle').textContent = id ? 'Chỉnh Sửa Thông Tin Thành Viên' : 'Thêm Thành Viên Mới';
+    document.getElementById('mId').value = id || '';
+    if (id) {
+      const m = appData.members.find(x => x.id === id);
+      if (m) {
+        document.getElementById('mGen').value = m.gen;
+        document.getElementById('mBranch').value = m.branch;
+        document.getElementById('mName').value = m.name;
+        document.getElementById('mSpouse').value = m.spouse;
+        document.getElementById('mDeath').value = m.death;
+        document.getElementById('mGrave').value = m.grave;
+        document.getElementById('mNotes').value = m.notes;
+      }
+    } else {
+      document.getElementById('mGen').value = 'Đời 10';
+      document.getElementById('mBranch').value = 'Chi Ất';
+      document.getElementById('mName').value = '';
+      document.getElementById('mSpouse').value = '';
+      document.getElementById('mDeath').value = '';
+      document.getElementById('mGrave').value = '';
+      document.getElementById('mNotes').value = '';
+    }
+    document.getElementById('memberModal').classList.add('open');
+  }
+
+  function saveMember() {
+    const idVal = document.getElementById('mId').value;
+    const name = document.getElementById('mName').value.trim();
+    if (!name) { alert('Vui lòng nhập họ tên thành viên!'); return; }
+
+    const item = {
+      id: idVal ? Number(idVal) : (appData.members.reduce((max, x) => Math.max(max, x.id), 0) + 1),
+      gen: document.getElementById('mGen').value,
+      branch: document.getElementById('mBranch').value,
+      name: name,
+      spouse: document.getElementById('mSpouse').value.trim(),
+      death: document.getElementById('mDeath').value.trim(),
+      grave: document.getElementById('mGrave').value.trim(),
+      notes: document.getElementById('mNotes').value.trim()
+    };
+
+    if (idVal) {
+      const idx = appData.members.findIndex(x => x.id === Number(idVal));
+      if (idx > -1) appData.members[idx] = item;
+    } else {
+      appData.members.push(item);
+    }
+    closeModal('memberModal');
+    persistData(idVal ? 'Đã cập nhật thông tin thành viên!' : 'Đã thêm thành viên mới!');
+  }
+
+  function deleteMember(id) {
+    if (!confirm('Bạn có chắc chắn muốn xóa mục này khỏi gia phả?')) return;
+    appData.members = appData.members.filter(x => x.id !== id);
+    persistData('Đã xóa thành viên!');
+  }
+
+  // Grave CRUD
+  function openGraveModal(idx = null) {
+    document.getElementById('graveModalTitle').textContent = idx !== null ? 'Sửa Thông Tin Ngôi Mộ' : 'Thêm Vị Trí Mộ Mới';
+    document.getElementById('gIndex').value = idx !== null ? idx : '';
+    if (idx !== null) {
+      const g = appData.graves[idx];
+      document.getElementById('gNum').value = g.num;
+      document.getElementById('gPerson').value = g.person;
+      document.getElementById('gNote').value = g.note;
+    } else {
+      document.getElementById('gNum').value = '';
+      document.getElementById('gPerson').value = '';
+      document.getElementById('gNote').value = '';
+    }
+    document.getElementById('graveModal').classList.add('open');
+  }
+
+  function saveGrave() {
+    const idxVal = document.getElementById('gIndex').value;
+    const num = document.getElementById('gNum').value.trim();
+    const person = document.getElementById('gPerson').value.trim();
+    if (!num || !person) { alert('Vui lòng nhập đầy đủ số ngôi mộ và họ tên!'); return; }
+    const obj = { num, person, note: document.getElementById('gNote').value.trim() };
+    if (idxVal !== '') {
+      appData.graves[Number(idxVal)] = obj;
+    } else {
+      appData.graves.push(obj);
+    }
+    closeModal('graveModal');
+    persistData('Đã lưu thông tin mộ địa!');
+  }
+
+  function deleteGrave(idx) {
+    if (!confirm('Xóa vị trí mộ này?')) return;
+    appData.graves.splice(idx, 1);
+    persistData('Đã xóa vị trí mộ!');
+  }
+
+  // Intro Edit
+  function openIntroModal() {
+    document.getElementById('iTitle').value = appData.intro.title;
+    document.getElementById('iAddress').value = appData.intro.address;
+    document.getElementById('iPreface').value = appData.intro.preface;
+    document.getElementById('iWill').value = appData.intro.will;
+    document.getElementById('introModal').classList.add('open');
+  }
+
+  function saveIntro() {
+    appData.intro.title = document.getElementById('iTitle').value.trim() || appData.intro.title;
+    appData.intro.address = document.getElementById('iAddress').value.trim() || appData.intro.address;
+    appData.intro.preface = document.getElementById('iPreface').value.trim();
+    appData.intro.will = document.getElementById('iWill').value.trim();
+    closeModal('introModal');
+    persistData('Đã cập nhật Lời tựa & Di chúc!');
+  }
+
+  function resetData() {
+    if (!confirm('Khôi phục toàn bộ dữ liệu về bản gốc ban đầu? Các chỉnh sửa chưa tải về sẽ mất.')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    appData = JSON.parse(JSON.stringify(defaultData));
+    renderAll();
+    showToast('Đã khôi phục dữ liệu gốc!');
+  }
+
+  function exportUpdatedHTML() {
+    const docClone = document.documentElement.cloneNode(true);
+    const dataScript = docClone.querySelector('#embedded-data');
+    if (dataScript) {
+      dataScript.textContent = JSON.stringify(appData);
+    }
+    const bodyClone = docClone.querySelector('tbody#membersBody');
+    if (bodyClone) bodyClone.innerHTML = '';
+    const deathClone = docClone.querySelector('tbody#deathBody');
+    if (deathClone) deathClone.innerHTML = '';
+    const gravesClone = docClone.querySelector('tbody#gravesBody');
+    if (gravesClone) gravesClone.innerHTML = '';
+
+    const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Gia_Pha_Ho_Nguyen_Tai_Cap_Nhat.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Đã tải xuống file HTML mới nhất!');
+  }
+
+  renderAll();
+</script>
+
+</body></html>
