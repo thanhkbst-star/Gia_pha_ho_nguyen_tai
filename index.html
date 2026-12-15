@@ -2463,25 +2463,36 @@ Cuốn gia phả này được biên soạn tường minh với tâm nguyện gi
 </style>
 <script>
   // 1. Khởi tạo tài khoản Admin mặc định: Nguyen_Tai_Thanh
-  const DEFAULT_ADMIN = {
-    username: "Nguyen_Tai_Thanh",
-    password: "123456789",
-    isAdmin: true,
-    permissions: { view: true, add: true, edit: true, delete: true }
-  };
+    const HARDCODED_USERS = [
+    {
+      username: "Nguyen_Tai_Thanh",
+      password: "123456789",
+      isAdmin: true,
+      permissions: { view: true, add: true, edit: true, delete: true }
+    },
+    {
+      username: "Nguyen_Tai_Luc",
+      password: "123456",
+      isAdmin: false,
+      permissions: { view: true, add: false, edit: false, delete: false }
+    }
+  ];
 
-    function getUsers() {
+  function getUsers() {
     try {
-      let users = JSON.parse(localStorage.getItem("gp_users"));
-      if (!users || users.length === 0) {
-        users = [DEFAULT_ADMIN];
-        localStorage.setItem("gp_users", JSON.stringify(users));
-      }
-      return users;
+      let localUsers = JSON.parse(localStorage.getItem("gp_users")) || [];
+      let merged = [...HARDCODED_USERS];
+      localUsers.forEach(lu => {
+        const idx = merged.findIndex(hu => hu.username === lu.username);
+        if (idx !== -1) merged[idx] = lu;
+        else merged.push(lu);
+      });
+      return merged;
     } catch (e) {
-      return [DEFAULT_ADMIN];
+      return HARDCODED_USERS;
     }
   }
+
 
 
   let currentUser = null;
