@@ -2463,7 +2463,7 @@ Cuốn gia phả này được biên soạn tường minh với tâm nguyện gi
 </style>
 <script>
   // 1. Khởi tạo tài khoản Admin mặc định: Nguyen_Tai_Thanh
-    const HARDCODED_USERS = [
+      const HARDCODED_USERS = [
     {
       username: "Nguyen_Tai_Thanh",
       password: "123456789",
@@ -2479,20 +2479,8 @@ Cuốn gia phả này được biên soạn tường minh với tâm nguyện gi
   ];
 
   function getUsers() {
-    try {
-      let localUsers = JSON.parse(localStorage.getItem("gp_users")) || [];
-      let merged = [...HARDCODED_USERS];
-      localUsers.forEach(lu => {
-        const idx = merged.findIndex(hu => hu.username === lu.username);
-        if (idx !== -1) merged[idx] = lu;
-        else merged.push(lu);
-      });
-      return merged;
-    } catch (e) {
-      return HARDCODED_USERS;
-    }
+    return HARDCODED_USERS;
   }
-
 
 
   let currentUser = null;
