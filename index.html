@@ -229,13 +229,236 @@
     .action-cell { display: flex; flex-direction: column; gap: 4px; }
   }
 </style>
-</head>
+<style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:999999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>
+        .tree-box{overflow-x:auto;padding:16px;background:#FCF9F5;border:1px solid #E2D5C3;border-radius:8px;margin-top:12px}
+        .gen-blk{background:#fff;border:1px dashed #d6c3a5;border-radius:10px;padding:12px;margin-bottom:14px}
+        .gen-hd{font-weight:700;color:#8B1E1E;border-bottom:1px solid #eee;padding-bottom:4px;margin-bottom:10px;font-size:.95rem}
+        .br-wrap{display:flex;flex-wrap:wrap;gap:12px}
+        .br-col{flex:1;min-width:250px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px}
+        .br-hd{font-weight:700;color:#5e1111;text-align:center;border-bottom:1px solid #d6c3a5;padding-bottom:4px;margin-bottom:8px;font-size:.88rem}
+        .nd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+        .t-node{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #C59B27;border-radius:8px;padding:8px 10px;min-width:130px;max-width:165px;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.08);text-align:center}
+        .t-node:hover{border-color:#8B1E1E;transform:translateY(-2px)}
+        .t-node img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #8B1E1E;margin-bottom:4px}
+        .t-gen{font-size:.72rem;background:#8B1E1E;color:#fff;padding:1px 7px;border-radius:10px;margin-bottom:3px;font-weight:600}
+        .t-name{font-weight:700;font-size:.85rem;color:#2C221E}
+        .photo-area{display:flex;align-items:center;gap:14px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px;margin-bottom:12px}
+        .photo-frame{width:96px;height:115px;border:2px solid #C59B27;border-radius:6px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:.78rem;color:#666;text-align:center}
+        .photo-frame img{width:100%;height:100%;object-fit:cover}
+      </style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>
+        .tree-box{overflow-x:auto;padding:16px;background:#FCF9F5;border:1px solid #E2D5C3;border-radius:8px;margin-top:12px}
+        .gen-blk{background:#fff;border:1px dashed #d6c3a5;border-radius:10px;padding:12px;margin-bottom:14px}
+        .gen-hd{font-weight:700;color:#8B1E1E;border-bottom:1px solid #eee;padding-bottom:4px;margin-bottom:10px;font-size:.95rem}
+        .br-wrap{display:flex;flex-wrap:wrap;gap:12px}
+        .br-col{flex:1;min-width:250px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px}
+        .br-hd{font-weight:700;color:#5e1111;text-align:center;border-bottom:1px solid #d6c3a5;padding-bottom:4px;margin-bottom:8px;font-size:.88rem}
+        .nd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+        .t-node{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #C59B27;border-radius:8px;padding:8px 10px;min-width:130px;max-width:165px;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.08);text-align:center}
+        .t-node:hover{border-color:#8B1E1E;transform:translateY(-2px)}
+        .t-node img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #8B1E1E;margin-bottom:4px}
+        .t-gen{font-size:.72rem;background:#8B1E1E;color:#fff;padding:1px 7px;border-radius:10px;margin-bottom:3px;font-weight:600}
+        .t-name{font-weight:700;font-size:.85rem;color:#2C221E}
+        .photo-area{display:flex;align-items:center;gap:14px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px;margin-bottom:12px}
+        .photo-frame{width:96px;height:115px;border:2px solid #C59B27;border-radius:6px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:.78rem;color:#666;text-align:center}
+        .photo-frame img{width:100%;height:100%;object-fit:cover}
+      </style><style>.tree-box{overflow-x:auto;padding:16px;background:#FCF9F5;border:1px solid #E2D5C3;border-radius:8px;margin-top:12px}.gen-blk{background:#fff;border:1px dashed #d6c3a5;border-radius:10px;padding:12px;margin-bottom:14px}.gen-hd{font-weight:700;color:#8B1E1E;border-bottom:1px solid #eee;padding-bottom:4px;margin-bottom:10px;font-size:.95rem}.br-wrap{display:flex;flex-wrap:wrap;gap:12px}.br-col{flex:1;min-width:250px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px}.br-hd{font-weight:700;color:#5e1111;text-align:center;border-bottom:1px solid #d6c3a5;padding-bottom:4px;margin-bottom:8px;font-size:.88rem}.nd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.t-node{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #C59B27;border-radius:8px;padding:8px 10px;min-width:130px;max-width:165px;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.08);text-align:center}.t-node:hover{border-color:#8B1E1E;transform:translateY(-2px)}.t-node img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #8B1E1E;margin-bottom:4px}.t-gen{font-size:.72rem;background:#8B1E1E;color:#fff;padding:1px 7px;border-radius:10px;margin-bottom:3px;font-weight:600}.t-name{font-weight:700;font-size:.85rem;color:#2C221E}.photo-area{display:flex;align-items:center;gap:14px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px;margin-bottom:12px}.photo-frame{width:96px;height:115px;border:2px solid #C59B27;border-radius:6px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:.78rem;color:#666;text-align:center}.photo-frame img{width:100%;height:100%;object-fit:cover}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.tree-box{overflow-x:auto;padding:16px;background:#FCF9F5;border:1px solid #E2D5C3;border-radius:8px;margin-top:12px}.gen-blk{background:#fff;border:1px dashed #d6c3a5;border-radius:10px;padding:12px;margin-bottom:14px}.gen-hd{font-weight:700;color:#8B1E1E;border-bottom:1px solid #eee;padding-bottom:4px;margin-bottom:10px;font-size:.95rem}.br-wrap{display:flex;flex-wrap:wrap;gap:12px}.br-col{flex:1;min-width:250px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px}.br-hd{font-weight:700;color:#5e1111;text-align:center;border-bottom:1px solid #d6c3a5;padding-bottom:4px;margin-bottom:8px;font-size:.88rem}.nd-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.t-node{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:2px solid #C59B27;border-radius:8px;padding:8px 10px;min-width:130px;max-width:165px;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.08);text-align:center}.t-node:hover{border-color:#8B1E1E;transform:translateY(-2px)}.t-node img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #8B1E1E;margin-bottom:4px}.t-gen{font-size:.72rem;background:#8B1E1E;color:#fff;padding:1px 7px;border-radius:10px;margin-bottom:3px;font-weight:600}.t-name{font-weight:700;font-size:.85rem;color:#2C221E}.photo-area{display:flex;align-items:center;gap:14px;background:#FAF6F0;border:1px solid #E2D5C3;border-radius:8px;padding:10px;margin-bottom:12px}.photo-frame{width:96px;height:115px;border:2px solid #C59B27;border-radius:6px;background:#eee;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:.78rem;color:#666;text-align:center}.photo-frame img{width:100%;height:100%;object-fit:cover}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style id="lotus-bg-style">
+      body { background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F7EFE1 60%, #EFE2CE 100%) !important; position: relative; overflow-x: hidden; }
+      .card { background: rgba(255, 255, 255, 0.88) !important; backdrop-filter: blur(4px); }
+      table { background: rgba(255, 255, 255, 0.82) !important; }
+      tr:nth-child(even) { background: rgba(252, 249, 245, 0.78) !important; }
+      #lotus-bg-wrap {
+        position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .lotus-svg {
+        width: min(85vw, 720px); height: min(85vw, 720px); opacity: 0.24;
+        animation: lotusFloat 9s ease-in-out infinite;
+        filter: drop-shadow(0 0 28px rgba(197, 155, 39, 0.35));
+      }
+      .lotus-halo {
+        transform-origin: 200px 200px;
+        animation: haloSpin 45s linear infinite;
+      }
+      .lotus-petals-outer {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite;
+      }
+      .lotus-petals-inner {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite reverse;
+      }
+      @keyframes lotusFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-10px) scale(1.025); }
+      }
+      @keyframes haloSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes petalBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+      }
+    </style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style id="lotus-bg-style">
+      body { background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F7EFE1 60%, #EFE2CE 100%) !important; position: relative; overflow-x: hidden; }
+      .card { background: rgba(255, 255, 255, 0.88) !important; backdrop-filter: blur(4px); }
+      table { background: rgba(255, 255, 255, 0.82) !important; }
+      tr:nth-child(even) { background: rgba(252, 249, 245, 0.78) !important; }
+      #lotus-bg-wrap {
+        position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .lotus-svg {
+        width: min(85vw, 720px); height: min(85vw, 720px); opacity: 0.24;
+        animation: lotusFloat 9s ease-in-out infinite;
+        filter: drop-shadow(0 0 28px rgba(197, 155, 39, 0.35));
+      }
+      .lotus-halo {
+        transform-origin: 200px 200px;
+        animation: haloSpin 45s linear infinite;
+      }
+      .lotus-petals-outer {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite;
+      }
+      .lotus-petals-inner {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite reverse;
+      }
+      @keyframes lotusFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-10px) scale(1.025); }
+      }
+      @keyframes haloSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes petalBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+      }
+    </style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style id="lotus-bg-style">
+      body { background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F7EFE1 60%, #EFE2CE 100%) !important; position: relative; overflow-x: hidden; }
+      .card { background: rgba(255, 255, 255, 0.88) !important; backdrop-filter: blur(4px); }
+      table { background: rgba(255, 255, 255, 0.82) !important; }
+      tr:nth-child(even) { background: rgba(252, 249, 245, 0.78) !important; }
+      #lotus-bg-wrap {
+        position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .lotus-svg {
+        width: min(85vw, 720px); height: min(85vw, 720px); opacity: 0.24;
+        animation: lotusFloat 9s ease-in-out infinite;
+        filter: drop-shadow(0 0 28px rgba(197, 155, 39, 0.35));
+      }
+      .lotus-halo {
+        transform-origin: 200px 200px;
+        animation: haloSpin 45s linear infinite;
+      }
+      .lotus-petals-outer {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite;
+      }
+      .lotus-petals-inner {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite reverse;
+      }
+      @keyframes lotusFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-10px) scale(1.025); }
+      }
+      @keyframes haloSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes petalBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+      }
+    </style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style id="lotus-bg-style">
+      body { background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F7EFE1 60%, #EFE2CE 100%) !important; position: relative; overflow-x: hidden; }
+      .card { background: rgba(255, 255, 255, 0.88) !important; backdrop-filter: blur(4px); }
+      table { background: rgba(255, 255, 255, 0.82) !important; }
+      tr:nth-child(even) { background: rgba(252, 249, 245, 0.78) !important; }
+      #lotus-bg-wrap {
+        position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .lotus-svg {
+        width: min(85vw, 720px); height: min(85vw, 720px); opacity: 0.24;
+        animation: lotusFloat 9s ease-in-out infinite;
+        filter: drop-shadow(0 0 28px rgba(197, 155, 39, 0.35));
+      }
+      .lotus-halo {
+        transform-origin: 200px 200px;
+        animation: haloSpin 45s linear infinite;
+      }
+      .lotus-petals-outer {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite;
+      }
+      .lotus-petals-inner {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite reverse;
+      }
+      @keyframes lotusFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-10px) scale(1.025); }
+      }
+      @keyframes haloSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes petalBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+      }
+    </style><style>.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}</style><style>.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}</style><style id="lotus-bg-style">
+      body { background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F7EFE1 60%, #EFE2CE 100%) !important; position: relative; overflow-x: hidden; }
+      .card { background: rgba(255, 255, 255, 0.88) !important; backdrop-filter: blur(4px); }
+      table { background: rgba(255, 255, 255, 0.82) !important; }
+      tr:nth-child(even) { background: rgba(252, 249, 245, 0.78) !important; }
+      #lotus-bg-wrap {
+        position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .lotus-svg {
+        width: min(85vw, 720px); height: min(85vw, 720px); opacity: 0.24;
+        animation: lotusFloat 9s ease-in-out infinite;
+        filter: drop-shadow(0 0 28px rgba(197, 155, 39, 0.35));
+      }
+      .lotus-halo {
+        transform-origin: 200px 200px;
+        animation: haloSpin 45s linear infinite;
+      }
+      .lotus-petals-outer {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite;
+      }
+      .lotus-petals-inner {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite reverse;
+      }
+      @keyframes lotusFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-10px) scale(1.025); }
+      }
+      @keyframes haloSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes petalBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+      }
+    </style></head>
 <body>
 
 <header>
   <h1 id="hdr-title">GIA PHẢ ĐIỆN TỬ: HỌ NGUYỄN TÀI</h1>
   <p id="hdr-address">Thôn Dương Cốc, Xã Đồng Quang, Huyện Quốc Oai, Tỉnh Hà Tây</p>
-  <p id="hdr-meta" style="font-size:0.85rem; margin-top:4px;">Ngày lập phả gốc: Ngày 01/11 năm Kỷ Dậu (09/12/1969) • Trưởng họ lập phả: Ông Nguyễn Tài Mến</p>
+  <p id="hdr-meta" style="font-size:0.85rem; margin-top:4px;">Ngày lập phả gốc: Ngày 01/11 năm Kỷ Dậu (09/12/1969) • Trưởng họ lập phả: Ông Nguyễn Tài Mến đời thứ 9</p>
+  <p id="hdr-meta" style="font-size:0.85rem; margin-top:4px;">Ngày lập phả điện tử: Ngày 25/10 năm Bính Ngọ (03/11/2026) • Trưởng họ lập phả: Ông Nguyễn Tài Thành đời thứ 10</p>
 </header>
 
 <div class="toolbar">
@@ -278,6 +501,15 @@
           <option value="Đời 9">Đời 9</option>
           <option value="Đời 10">Đời 10</option>
           <option value="Đời 11">Đời 11</option>
+	  <option value="Đời 12">Đời 12</option>
+	  <option value="Đời 13">Đời 13</option>
+	  <option value="Đời 14">Đời 14</option>
+	  <option value="Đời 15">Đời 15</option>
+	  <option value="Đời 16">Đời 16</option>
+	  <option value="Đời 17">Đời 17</option>
+	  <option value="Đời 18">Đời 18</option>
+	  <option value="Đời 19">Đời 19</option>
+	  <option value="Đời 20">Đời 20</option>
         </select>
       </div>
       <div style="overflow-x:auto;">
@@ -292,7 +524,583 @@
               <th style="width:115px;">Thao tác</th>
             </tr>
           </thead>
-          <tbody id="membersBody"></tbody>
+          <tbody id="membersBody"><tr>
+        <td><strong>Đời 1</strong><br><span class="badge">Nguồn cội chung</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện)</strong></span></div> <span title="Đã có tiểu sử">📝</span></span></td>
+        <td>Cụ bà Nguyễn Thị Thuận (Giỗ 10/8 ÂL)</td>
+        <td>05/04 ÂL</td>
+        <td>
+          
+          <div>Thủy tổ. Sinh con trai: Nguyễn Tài Thành.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(1)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(1)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 2</strong><br><span class="badge">Nguồn cội chung</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Thành</strong></span></div> <span title="Đã có tiểu sử">📝</span></span></td>
+        <td>Cụ bà Nguyễn Quý Thị Đôn - Húy Long (Giỗ 13/9 ÂL)</td>
+        <td>04/07 ÂL</td>
+        <td>
+          
+          <div>Sinh con trai: Nguyễn Tài Nghĩa.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(2)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(2)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 3</strong><br><span class="badge">Nguồn cội chung</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Nghĩa (Hiệu Phúc Nghị)</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Quý Thị Nhẫn - Hiệu Phúc Nhân (Giỗ 15/11 ÂL)</td>
+        <td>Chưa rõ</td>
+        <td>
+          
+          <div>Sinh con trai: Nguyễn Tài Tiệm.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(3)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(3)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 4</strong><br><span class="badge">Nguồn cội chung</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Tiệm</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Quý Thị Thơm - Hiệu Tư Xum (Giỗ 08/10 ÂL)</td>
+        <td>03/07 ÂL</td>
+        <td>
+          
+          <div>Sinh con trai: Nguyễn Tài Nhượng.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(4)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(4)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 5</strong><br><span class="badge">Nguồn cội chung</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Nhượng (Hiệu Phúc Suy)</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Quý Thị Xương - Hiệu Rượu Trung (Giỗ 18/4 ÂL)</td>
+        <td>18/10 ÂL</td>
+        <td>
+          
+          <div>Sinh con trai: Nguyễn Tài Kiêu.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(5)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(5)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 6</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Tài Kiêu</strong></span></div></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>17/03 ÂL</td>
+        <td>
+          
+          <div>Trưởng chi thứ Nguyễn Tài Cờ phụng sự Chi Ất từ đời thứ 6.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(6)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(6)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 6</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Lý</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Thị Tuấn</td>
+        <td>27/07 ÂL</td>
+        <td>
+          
+          <div>Tiền nhân Chi Giáp.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(7)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(7)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 6</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Tình</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Thị Phúc (Giỗ 27/3 ÂL); Vợ lẽ: Nguyễn Quý Thị Đẩu (Giỗ 15/5 ÂL)</td>
+        <td>17/05 ÂL</td>
+        <td>
+          
+          <div>Bác họ Chi Giáp. Con gái: Nguyễn Thị Mùi (Giỗ 22/7 ÂL).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(8)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(8)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 6</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Tài Thái (Hiệu Thuần Thục)</strong></span></div></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>16/05 ÂL</td>
+        <td>
+          
+          <div>Bác họ Chi Giáp.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(9)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(9)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 6</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Các Bà Cô (Chi trưởng phụng sự)</strong></span></div></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>30/8, 10/4, 10/7, 29/9 ÂL</td>
+        <td>
+          
+          <div>Nguyễn Diệu Đạt (30/8), Hiệu Diệu Tĩnh (10/4), Nguyễn Thị Hảo (10/7), Nguyễn Thị Đỏ (10/7), Nguyễn Thị Đỏ (29/9).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(10)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(10)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 6</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Tài Vuông &amp; Nguyễn Tài Miện</strong></span></div></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Con ông Nguyễn Quý Công Tài. Ông Vuông sinh bà Đồ Cả. Ông Miện sinh bà Phó Nhuế (sinh ông Nguyễn Đình Tân).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(11)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(11)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 7</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Tiềm &amp; Bà Nguyễn Thị Vuông</strong></span></div></span></td>
+        <td>Chồng bà Vuông: Ông Nguyễn Đa</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Con nuôi của ông Nguyễn Tài Vuông.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(12)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(12)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 8</strong><br><span class="badge">Chi Giáp</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Các con ông Nguyễn Tài Tiềm</strong></span></div></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>3 con trai: Nguyễn Tài Tuyển, Nguyễn Tài Giao, Nguyễn Tài Tình. 2 con gái: Nguyễn Thị Ong (lấy ông Hai Lô), Nguyễn Thị Thịnh (lấy ông Ước).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(13)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(13)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 6</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Ky (Hiệu Phúc Cơ)</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Quý Thị Chới (Giỗ 15/10 ÂL - Ngôi 01)</td>
+        <td>18/10 ÂL</td>
+        <td>
+          <div><em>Mộ phần: Bà Chới: Ngôi 01 Gò Đồng Đồng</em></div>
+          <div>Khởi tổ Chi Ất (con thứ 3 cụ Nhượng). Sinh 3 con: Nguyễn Tài Cờ, Nguyễn Thị Hai (giỗ 28/4, lấy ông Nguyễn Đình Mẫn), Nguyễn Tài Căn.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(14)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(14)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 7</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Cờ (Hiệu Phúc Miêu)</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Quý Thị ... (Giỗ 15/4 ÂL)</td>
+        <td>08/12 ÂL</td>
+        <td>
+          
+          <div>Làm tới Phó quản (Thượng sĩ), tướng võ. Sinh 2 con gái: Nguyễn Thị Uông (lấy ông Nguyễn Trọng Niêm, sinh Nguyễn Trọng Tố) và Nguyễn Thị Phi.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(15)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(15)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 7</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Cụ ông Nguyễn Quý Công Tài Căn</strong></span></div></span></td>
+        <td>Cụ bà Nguyễn Quý Thị Ba (Giỗ 04/12 ÂL - Ngôi 08)</td>
+        <td>18/01 ÂL</td>
+        <td>
+          <div><em>Mộ phần: Ngôi 02 &amp; 08 Gò Đồng Đồng</em></div>
+          <div>Sinh 4 con trai: Nguyễn Tài Thu, Nguyễn Tài Thường, Nguyễn Tài Trung, Nguyễn Tài Trực.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(16)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(16)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 8</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Thu</strong></span></div></span></td>
+        <td>Bà Nguyễn Thị Nhớn (Giỗ 25/5 ÂL - Ngôi 04)</td>
+        <td>28/03 ÂL</td>
+        <td>
+          <div><em>Mộ phần: Ngôi 03 &amp; 04 Gò Đồng Đồng</em></div>
+          <div>Bà Nhớn là con cụ Nguyễn Quang Chú. Sinh 1 con gái: Nguyễn Thị Tuyết.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(17)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(17)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 8</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Thường</strong></span></div></span></td>
+        <td>Vợ cả: Nguyễn Thị Phái (12/11 - Ngôi 06); Vợ kế: Nguyễn Thị Ất (12/10 - Ngôi 11)</td>
+        <td>12/10 ÂL</td>
+        <td>
+          <div><em>Mộ phần: Ngôi 05, 06, 11 Gò Đồng Đồng</em></div>
+          <div>Bà Phái sinh 9 lần không nuôi được. Bà Ất sinh con trai duy nhất là Nguyễn Tài Mến (1947).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(18)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(18)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 8</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Trung</strong></span></div></span></td>
+        <td>Bà Nguyễn Thị Tẽo</td>
+        <td>15/10 ÂL</td>
+        <td>
+          
+          <div>Sinh con gái: Nguyễn Thị Chính. Ông đi làm ăn trong Nam Kỳ; bà Tẽo tái giá với ông Nguyễn Văn Cam sinh ông Nguyễn Văn Bê.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(19)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(19)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 8</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Trực</strong></span></div></span></td>
+        <td>Bà Nguyễn Thị Tùy (Giỗ 09/12 ÂL - Ngôi 07)</td>
+        <td>02/07 ÂL</td>
+        <td>
+          <div><em>Mộ phần: Ngôi 09 &amp; 07 Gò Đồng Đồng</em></div>
+          <div>Bà Tùy con cụ Nguyễn Nhã Hách. Sinh 2 con trai: Nguyễn Tài Tuấn, Nguyễn Tài Mễ.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(20)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(20)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 9</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Bà Nguyễn Thị Tuyết (SN 1938)</strong></span></div></span></td>
+        <td>Ông Nguyễn Quang Kiệm (SN 1938)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Cư trú: 71/20 hẻm 71 Cộng Hòa, P.4, Q.Bình Thạnh, TP.HCM. Sinh 3 con gái: Nguyễn Thị Huệ/Liên (1960), Nguyễn Thị Thanh Hoàn (1976), Nguyễn Thị Xuân Hoài (1979).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(21)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(21)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 9</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Mến (SN 12/7/1947)</strong></span></div></span></td>
+        <td>Bà Nguyễn Thị Rỗi (SN 1950)</td>
+        <td>12/12/2017 (25/10 Đinh Dậu)</td>
+        <td>
+          <div><em>Mộ phần: Gò Đồng Đồng/Số mộ 11</em></div>
+          <div>Trưởng họ. Bà Rỗi con cụ Nguyễn Nhã Nghĩa &amp; Nguyễn Thị Nhàn. Sinh 4 con: Nguyễn Thị Thanh (1972), Nguyễn Tài Thành (1975), Nguyễn Thị Lan (1977), Nguyễn Thị Loan (1980).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(22)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(22)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 9</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Bà Nguyễn Thị Chính</strong></span></div></span></td>
+        <td>Chồng đầu: Nguyễn Hiền Kham (Liệt sĩ); Chồng sau: Nguyễn Tài Sổ</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh 3 con gái với ông Sổ: Nguyễn Thị Quyên, Nguyễn Thị Xuyến, Nguyễn Thị Yên.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(23)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(23)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 9</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Tuấn (SN 1940)</strong></span></div></span></td>
+        <td>Bà Nguyễn Thị Lý (SN 1937)</td>
+        <td>15/8 ÂL</td>
+        <td>
+          <div><em>Mộ phần: Gò Đồng Đồng/Số mộ 12</em></div>
+          <div>Con trưởng ông Trực. Sinh 6 con: Nguyễn Thị Luyến (1959), Nguyễn Thị Uyên (1961), Nguyễn Thị Duyên (1964), Nguyễn Thị Tuyến (1966), Nguyễn Tài Lực (1969), Nguyễn Tài Hùng (1971).</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(24)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(24)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 9</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Ông Nguyễn Tài Mễ (SN 1947)</strong></span></div></span></td>
+        <td>Bà Nguyễn Thị Nhung (Quê Thiệu Yên, Thiệu Hóa, Thanh Hóa)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Con thứ ông Trực. Sinh 2 con trai: Nguyễn Tài Dũng (Nguyễn Đông Tùng), Nguyễn Tài Trí.</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(25)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(25)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Tài Thành, sinh ngày 03/3/1975 (Con trai của ông Nguyễn Tài Mến &amp; bà Nguyễn Thị Rỗi)</strong></span></div></span></td>
+        <td>Khuất Thị Phương Hoan, sinh ngày 28/4/1975 (Con gái Ông Khuất Hữu Hạng &amp; bà Nguyễn Thị Hồng ở thôn Bướm, xã Thọ Lộc, huyện Phúc Thọ, Hà Nội)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>* Các con:
+1- Nguyễn Hương Giang, sinh ngày 29/3/2001
+2- Nguyễn Ngọc Bích, sinh ngày 17/9/2003
+3- Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016
+* Tiểu sử:</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(26)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(26)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thị Thanh, sinh ngày 22/02/1972 (Con gái lớn của ông Nguyễn Tài Mến &amp; bà Nguyễn Thị Rỗi)</strong></span></div></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Bà không lấy chồng, sống cùng bố, mẹ làm ruộng tại Thôn Dương Cốc</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(27)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(27)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thị Lan, sinh ngày 09/11/1977 (Con gái thứ 2 của ông Nguyễn Tài Mến &amp; bà Nguyễn Thị Rỗi)</strong></span></div></span></td>
+        <td>Lê Hiền Chiến (Con trai thứ 2 ông Lê Hiền Khích và bà Nguyễn Thị Chắt ở xóm 2 thôn Dương Cốc)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 2 con trai là Lê Hiền Hiếu và Lê Hiền Nam</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(28)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(28)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thị Loan, sinh ngày 25/8/1980 (Con gái thứ 3 của ông Nguyễn Tài Mến &amp; bà Nguyễn Thị Rỗi)</strong></span></div></span></td>
+        <td>Thiệu Đình Cường, sinh năm 1977, quê ở huyện Triệu Sơn, tỉnh Thanh Hoá</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 01 người con trai là Thiệu Đình Thịnh và 01 con gái là Thiệu Hương</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(29)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(29)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 11</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><strong>Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái lớn của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)</strong></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div></div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(30)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(30)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 11</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><strong>Nguyễn Ngọc Bích, sinh ngày 17/9/2003 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái thứ 2 của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)</strong></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div></div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(31)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(31)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 11</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><strong>Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con trai của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)</strong></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div></div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(32)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(32)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thị Luyến, sinh ngày.... tháng.... năm 1959 (Con gái lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)</strong></span></div></span></td>
+        <td>Nguyễn Đình Trường, sinh ngày.... (Con của cụ Nguyễn Đình... và bà Nguyễn Thị....)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 2 người con trai là........</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(33)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(33)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thị Uyên, sinh ngày.... tháng.... năm 1961 (Con gái thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)</strong></span></div></span></td>
+        <td>Nguyễn Đình Cảnh, sinh ngày ....(con của cụ ông Nguyễn Đình... và bà Nguyễn Thị....</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 01 người con là:.......... và 01 người con gái là:.......</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(34)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(34)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thị Duyên, sinh ngày.... tháng.... năm 1964 (Con gái thứ 3 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)</strong></span></div></span></td>
+        <td>Nguyễn Nhà Bình, sinh.....(con của ông Nguyễn Nhã .... và bà Nguyễn Thị.....</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 2 người con gái là:........</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(35)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(35)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thị Tuyến, sinh ngày.... tháng.... năm 1966 (Con gái thứ 4 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)</strong></span></div></span></td>
+        <td>Nguyễn......( Con ông bà..... ở đâu......?)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 02 người con trai là:</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(36)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(36)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Tài Lực, sinh ngày.... tháng.... năm 1969 (Con trai lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)</strong></span></div></span></td>
+        <td>Nguyễn Thị Thanh, sinh ..... (con gái của ông Nguyễn Khắc..... và bà Nguyễn Thị....)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 3 người con là: Nguyễn Tài Đức, Nguyễn Thanh Hà, Nguyễn Tài Hưng</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(37)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(37)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Tài Hùng, sinh ngày.... tháng.... năm 1971 (Con trai thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)</strong></span></div></span></td>
+        <td>Nguyễn Thanh, sinh ngày...... (con của ai? ở đâu?)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được mấy người con? tên gì?</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(38)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(38)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Đông Tùng, sinh ngày.... tháng.... năm (Con trai lớn của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)</strong></span></div></span></td>
+        <td>Nguyễn Thị......., sinh ngày....... (con ai? ở đâu?</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được mấy người con? ở đâu?</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(39)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(39)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 10</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Tài Trí, sinh ngày.... tháng.... năm (Con trai thứ 2 của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)</strong></span></div></span></td>
+        <td>Nguyễn Thị....., sinh ngày.... (con của ai? ở đâu)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được mấy người con, tên gì, đang ở đâu?</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(40)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(40)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 11</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Tài Đức, sinh ngày.... (con trai lớn của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)</strong></span></div></span></td>
+        <td>Nguyễn Thị Ngọc, sinh ngày........(con nhà ai, ở đâu)</td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Sinh được 3 người con là: Nguyễn Thị Thỏ, Nguyễn Thị Sóc và Nguyễn Tài....</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(41)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(41)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 11</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><div class="bio-hover"><span class="bio-hover-name"><strong>Nguyễn Thanh Hà, sinh ngày..... (con gái của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)</strong></span></div></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div>Đang ê</div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(42)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(42)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 11</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><strong>Nguyễn Tài Hưng, sinh ngày.....(con trai thứ 2 của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)</strong></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div></div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(43)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(43)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Đời 12</strong><br><span class="badge">Chi Ất</span></td>
+        <td><span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử"><strong>Nguyễn Tài......, sinh ngày..... (con trai của Ông Nguyễn Tài Đức và bà Nguyễn Thị Ngọc)</strong></span></td>
+        <td><span style="color:#999">—</span></td>
+        <td><span style="color:#999">—</span></td>
+        <td>
+          
+          <div></div>
+        </td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openMemberModal(44)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteMember(44)">✕ Xóa</button>
+        </td>
+      </tr></tbody>
         </table>
       </div>
     </div>
@@ -312,7 +1120,97 @@
               <th>Nơi an táng / Ghi chú</th>
             </tr>
           </thead>
-          <tbody id="deathBody"></tbody>
+          <tbody id="deathBody"><tr>
+        <td><strong>05/04 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện)</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Thị Thuận (Giỗ 10/8 ÂL)</small></td>
+        <td>Đời 1 (Nguồn cội chung)</td>
+        <td>Thủy tổ. Sinh con trai: Nguyễn Tài Thành.</td>
+      </tr><tr>
+        <td><strong>04/07 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Thành</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Quý Thị Đôn - Húy Long (Giỗ 13/9 ÂL)</small></td>
+        <td>Đời 2 (Nguồn cội chung)</td>
+        <td>Sinh con trai: Nguyễn Tài Nghĩa.</td>
+      </tr><tr>
+        <td><strong>03/07 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Tiệm</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Quý Thị Thơm - Hiệu Tư Xum (Giỗ 08/10 ÂL)</small></td>
+        <td>Đời 4 (Nguồn cội chung)</td>
+        <td>Sinh con trai: Nguyễn Tài Nhượng.</td>
+      </tr><tr>
+        <td><strong>18/10 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Nhượng (Hiệu Phúc Suy)</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Quý Thị Xương - Hiệu Rượu Trung (Giỗ 18/4 ÂL)</small></td>
+        <td>Đời 5 (Nguồn cội chung)</td>
+        <td>Sinh con trai: Nguyễn Tài Kiêu.</td>
+      </tr><tr>
+        <td><strong>17/03 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Tài Kiêu</strong></td>
+        <td>Đời 6 (Chi Giáp)</td>
+        <td>Trưởng chi thứ Nguyễn Tài Cờ phụng sự Chi Ất từ đời thứ 6.</td>
+      </tr><tr>
+        <td><strong>27/07 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Lý</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Thị Tuấn</small></td>
+        <td>Đời 6 (Chi Giáp)</td>
+        <td>Tiền nhân Chi Giáp.</td>
+      </tr><tr>
+        <td><strong>17/05 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Tình</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Thị Phúc (Giỗ 27/3 ÂL); Vợ lẽ: Nguyễn Quý Thị Đẩu (Giỗ 15/5 ÂL)</small></td>
+        <td>Đời 6 (Chi Giáp)</td>
+        <td>Bác họ Chi Giáp. Con gái: Nguyễn Thị Mùi (Giỗ 22/7 ÂL).</td>
+      </tr><tr>
+        <td><strong>16/05 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Tài Thái (Hiệu Thuần Thục)</strong></td>
+        <td>Đời 6 (Chi Giáp)</td>
+        <td>Bác họ Chi Giáp.</td>
+      </tr><tr>
+        <td><strong>30/8, 10/4, 10/7, 29/9 ÂL</strong></td>
+        <td><strong>Các Bà Cô (Chi trưởng phụng sự)</strong></td>
+        <td>Đời 6 (Chi Giáp)</td>
+        <td>Nguyễn Diệu Đạt (30/8), Hiệu Diệu Tĩnh (10/4), Nguyễn Thị Hảo (10/7), Nguyễn Thị Đỏ (10/7), Nguyễn Thị Đỏ (29/9).</td>
+      </tr><tr>
+        <td><strong>18/10 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Ky (Hiệu Phúc Cơ)</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Quý Thị Chới (Giỗ 15/10 ÂL - Ngôi 01)</small></td>
+        <td>Đời 6 (Chi Ất)</td>
+        <td>Bà Chới: Ngôi 01 Gò Đồng Đồng</td>
+      </tr><tr>
+        <td><strong>08/12 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Cờ (Hiệu Phúc Miêu)</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Quý Thị ... (Giỗ 15/4 ÂL)</small></td>
+        <td>Đời 7 (Chi Ất)</td>
+        <td>Làm tới Phó quản (Thượng sĩ), tướng võ. Sinh 2 con gái: Nguyễn Thị Uông (lấy ông Nguyễn Trọng Niêm, sinh Nguyễn Trọng Tố) và Nguyễn Thị Phi.</td>
+      </tr><tr>
+        <td><strong>18/01 ÂL</strong></td>
+        <td><strong>Cụ ông Nguyễn Quý Công Tài Căn</strong><br><small>Phối ngẫu: Cụ bà Nguyễn Quý Thị Ba (Giỗ 04/12 ÂL - Ngôi 08)</small></td>
+        <td>Đời 7 (Chi Ất)</td>
+        <td>Ngôi 02 &amp; 08 Gò Đồng Đồng</td>
+      </tr><tr>
+        <td><strong>28/03 ÂL</strong></td>
+        <td><strong>Ông Nguyễn Tài Thu</strong><br><small>Phối ngẫu: Bà Nguyễn Thị Nhớn (Giỗ 25/5 ÂL - Ngôi 04)</small></td>
+        <td>Đời 8 (Chi Ất)</td>
+        <td>Ngôi 03 &amp; 04 Gò Đồng Đồng</td>
+      </tr><tr>
+        <td><strong>12/10 ÂL</strong></td>
+        <td><strong>Ông Nguyễn Tài Thường</strong><br><small>Phối ngẫu: Vợ cả: Nguyễn Thị Phái (12/11 - Ngôi 06); Vợ kế: Nguyễn Thị Ất (12/10 - Ngôi 11)</small></td>
+        <td>Đời 8 (Chi Ất)</td>
+        <td>Ngôi 05, 06, 11 Gò Đồng Đồng</td>
+      </tr><tr>
+        <td><strong>15/10 ÂL</strong></td>
+        <td><strong>Ông Nguyễn Tài Trung</strong><br><small>Phối ngẫu: Bà Nguyễn Thị Tẽo</small></td>
+        <td>Đời 8 (Chi Ất)</td>
+        <td>Sinh con gái: Nguyễn Thị Chính. Ông đi làm ăn trong Nam Kỳ; bà Tẽo tái giá với ông Nguyễn Văn Cam sinh ông Nguyễn Văn Bê.</td>
+      </tr><tr>
+        <td><strong>02/07 ÂL</strong></td>
+        <td><strong>Ông Nguyễn Tài Trực</strong><br><small>Phối ngẫu: Bà Nguyễn Thị Tùy (Giỗ 09/12 ÂL - Ngôi 07)</small></td>
+        <td>Đời 8 (Chi Ất)</td>
+        <td>Ngôi 09 &amp; 07 Gò Đồng Đồng</td>
+      </tr><tr>
+        <td><strong>12/12/2017 (25/10 Đinh Dậu)</strong></td>
+        <td><strong>Ông Nguyễn Tài Mến (SN 12/7/1947)</strong><br><small>Phối ngẫu: Bà Nguyễn Thị Rỗi (SN 1950)</small></td>
+        <td>Đời 9 (Chi Ất)</td>
+        <td>Gò Đồng Đồng/Số mộ 11</td>
+      </tr><tr>
+        <td><strong>15/8 ÂL</strong></td>
+        <td><strong>Ông Nguyễn Tài Tuấn (SN 1940)</strong><br><small>Phối ngẫu: Bà Nguyễn Thị Lý (SN 1937)</small></td>
+        <td>Đời 9 (Chi Ất)</td>
+        <td>Gò Đồng Đồng/Số mộ 12</td>
+      </tr></tbody>
         </table>
       </div>
     </div>
@@ -336,7 +1234,111 @@
               <th style="width:115px;">Thao tác</th>
             </tr>
           </thead>
-          <tbody id="gravesBody"></tbody>
+          <tbody id="gravesBody"><tr>
+        <td><strong>Ngôi 01</strong></td>
+        <td>Cụ bà Nguyễn Quý Thị Chới</td>
+        <td>Vợ cụ Nguyễn Tài Ky (Đời 6)</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(0)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(0)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 02</strong></td>
+        <td>Cụ ông Nguyễn Quý Công Tài Căn</td>
+        <td>Đời 7 - Chi Ất</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(1)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(1)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 03</strong></td>
+        <td>Ông Nguyễn Tài Thu</td>
+        <td>Đời 8 - Chi Ất</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(2)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(2)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 04</strong></td>
+        <td>Bà Nguyễn Thị Nhớn</td>
+        <td>Vợ ông Nguyễn Tài Thu</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(3)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(3)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 05</strong></td>
+        <td>Ông Nguyễn Tài Thường</td>
+        <td>Đời 8 - Chi Ất</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(4)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(4)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 06</strong></td>
+        <td>Bà Nguyễn Thị Phái</td>
+        <td>Vợ cả ông Nguyễn Tài Thường</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(5)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(5)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 07</strong></td>
+        <td>Bà Nguyễn Thị Tùy</td>
+        <td>Vợ ông Nguyễn Tài Trực</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(6)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(6)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 08</strong></td>
+        <td>Cụ bà Nguyễn Quý Thị Ba</td>
+        <td>Vợ cụ Nguyễn Tài Căn</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(7)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(7)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 09</strong></td>
+        <td>Ông Nguyễn Tài Trực</td>
+        <td>Đời 8 - Chi Ất</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(8)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(8)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 10</strong></td>
+        <td>Bà Nguyễn Thị Ất</td>
+        <td>Vợ kế ông Nguyễn Tài Thường</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(9)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(9)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi 11</strong></td>
+        <td>Nguyễn Tài Mến</td>
+        <td>Đời thứ 9 - chi Ất, con trai cụ Nguyễn Tài Thường &amp; bà Nguyễn Thị Ất</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(10)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(10)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi số 12</strong></td>
+        <td>Ông Nguyễn Tài Tuấn</td>
+        <td>Con trai cụ Nguyễn Tài Trực và bà Nguyễn Thị Tuỳ</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(11)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(11)">✕ Xóa</button>
+        </td>
+      </tr><tr>
+        <td><strong>Ngôi số 13</strong></td>
+        <td>Cụ bà: Nguyễn Thị Lý</td>
+        <td>Vợ ông Nguyễn Tài Tuấn (Nguyễn Tài Khí)</td>
+        <td class="action-cell">
+          <button class="btn btn-edit" onclick="openGraveModal(12)">✎ Sửa</button>
+          <button class="btn btn-del" onclick="deleteGrave(12)">✕ Xóa</button>
+        </td>
+      </tr></tbody>
         </table>
       </div>
     </div>
@@ -350,13 +1352,11 @@
         <button class="btn btn-edit" onclick="openIntroModal()">✎ Chỉnh sửa nội dung</button>
       </h2>
       <h3 style="color:var(--primary-dark); margin-bottom:8px;">1. Lời Tựa (Lập năm Kỷ Dậu - 1969)</h3>
-      <div id="prefaceDisplay" class="preface-text" style="margin-bottom:20px;">Tưởng nghe khẩu truyền Họ Nguyễn Tài, thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây, trước có Gia Phả tinh bằng chữ Hán, chép ghi rành rõ, từ xưa để lại không may trung gian thất lạc. Gia Phả duy còn nguyên một quyển biên giỗ của Chi Giáp. Còn như Chi Ất (Tức chi nhà) chỉ còn khẩu truyền không có minh văn, ri lai, bút tích, nên không nhớ gốc nguồn từ đâu mà lại.
-
-Nay có ông Nguyễn Tài Trực là người tính hạnh, thuận hòa, lành hiền, phúc hậu, có lòng nhớ đến công đức của tổ tiên. Nên tưởng tượng, nước có ghi sử, nhà có phả chép, như cây có gốc, như nước có nguồn. Người ta phải có tổ tiên, gốc tích, nhớ ơn tiên tổ, công phu tu đức, gây dựng nên nhân.
-
-Vậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn Tài Mến và con trai là Nguyễn Tài Tuấn cùng gia tộc, chiếu theo tôn đồ thế thứ, tên tuổi tổ tiên, mồ mả giỗ tết, nội ngoại gần xa lập thành gia phả ghi chép tường minh để con cháu lưu truyền vĩnh viễn.</div>
+      <div id="prefaceDisplay" class="preface-text" style="margin-bottom:20px;">Tương truyền xưa kia, dòng họ Nguyễn Tài tại thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây vốn có bộ gia phả bằng chữ Hán ghi chép rất rành mạch. Tiếc thay, qua bao biến thiên thời cuộc, cuốn phả cổ ấy đã bị thất lạc, duy chỉ còn giữ lại được một quyển biên chép ngày giỗ của Chi Giáp. Riêng Chi Ất (tức chi nhà) chỉ còn lưu truyền qua lời kể miệng, thiếu vắng văn tự, bút tích nên con cháu khó bề tường tận cội nguồn.
+Thấm nhuần đạo lý “Nước có sử, nhà có phả”, “Cây có gốc, nước có nguồn”, người sống ở đời phải biết khắc ghi công ơn sinh thành, dưỡng dục và công phu tu đức gây dựng cơ nghiệp của tiên tổ. Nay trong họ có ông Nguyễn Tài Trực – bậc trưởng thượng tính tình hiền hậu, thuận hòa, luôn nặng lòng với tổ tiên – đứng ra khởi xướng. Ông đã cùng cháu trưởng là Nguyễn Tài Mến, con trai là Nguyễn Tài Tuấn và toàn thể gia tộc đồng lòng họp bàn, đối chiếu tôn đồ thế thứ, hệ thống lại đầy đủ tên tuổi, thứ bậc các bậc tiền nhân, vị trí phần mộ, ngày giỗ chạp cùng thân tộc nội ngoại gần xa.
+Cuốn gia phả này được biên soạn tường minh với tâm nguyện giữ gìn huyết mạch, làm điểm tựa tinh thần để con cháu muôn đời sau soi vào mà tưởng nhớ, đoàn kết và lưu truyền vĩnh viễn.</div>
       <h3 style="color:var(--primary-dark); margin-bottom:8px;">2. Lời Di Chúc</h3>
-      <div id="willDisplay" class="preface-text">Nguyên hài cốt của họ Nguyễn Tài có 8 ngôi, mộ táng tại thửa ruộng như khẩu súng lục, gối đầu lên thửa ruộng vuông, hình chữ nhật cao nhất gò Đồng Đồng ở thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây (mặt hướng Đông nhìn ra đường Yên Nội xuống Đồng Lác, lưng tựa hướng Tây).</div>
+      <div id="willDisplay" class="preface-text">Phần mộ tổ tiên họ Nguyễn Tài gồm 8 ngôi, được an táng tại thửa ruộng có dáng như khẩu súng lục, thế gối đầu lên thửa ruộng vuông hình chữ nhật nằm ở vị trí cao nhất của gò Đồng Đồng, thuộc thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây. Khu mộ tọa theo thế lưng tựa hướng Tây, mặt quay về hướng Đông, trông thẳng ra đường Yên Nội chạy xuống Đồng Lác.</div>
     </div>
   </div>
 </div>
@@ -365,7 +1365,7 @@ Vậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn T�
 <div id="memberModal" class="modal-backdrop">
   <div class="modal">
     <h3 id="memberModalTitle">Thêm Thành Viên Mới</h3>
-    <input type="hidden" id="mId">
+    <input type="hidden" id="mId" value="">
     <div class="form-group">
       <label>Đời thứ *</label>
       <select id="mGen">
@@ -381,6 +1381,14 @@ Vậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn T�
         <option value="Đời 10">Đời 10</option>
         <option value="Đời 11">Đời 11</option>
         <option value="Đời 12">Đời 12</option>
+	<option value="Đời 13">Đời 13</option>
+	<option value="Đời 14">Đời 14</option>
+	<option value="Đời 15">Đời 15</option>
+	<option value="Đời 16">Đời 16</option>
+	<option value="Đời 17">Đời 17</option>
+	<option value="Đời 18">Đời 18</option>
+	<option value="Đời 19">Đời 19</option>
+	<option value="Đời 20">Đời 20</option>
       </select>
     </div>
     <div class="form-group">
@@ -469,9 +1477,9 @@ Vậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn T�
   </div>
 </div>
 
-<div id="toast" class="toast">Đã lưu thay đổi!</div>
+<div id="toast" class="toast">Đã tải xuống file HTML mới nhất!</div>
 
-<script id="embedded-data" type="application/json">{"intro":{"title":"GIA PHẢ ĐIỆN TỬ: HỌ NGUYỄN TÀI","address":"Thôn Dương Cốc, Xã Đồng Quang, Huyện Quốc Oai, Tỉnh Hà Tây","date":"Ngày 01 tháng 11 năm Kỷ Dậu (Âm lịch) – tức ngày 09/12/1969 (Dương lịch)","head":"Ông Nguyễn Tài Mến","preface":"Tưởng nghe khẩu truyền Họ Nguyễn Tài, thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây, trước có Gia Phả tinh bằng chữ Hán, chép ghi rành rõ, từ xưa để lại không may trung gian thất lạc. Gia Phả duy còn nguyên một quyển biên giỗ của Chi Giáp. Còn như Chi Ất (Tức chi nhà) chỉ còn khẩu truyền không có minh văn, ri lai, bút tích, nên không nhớ gốc nguồn từ đâu mà lại.\n\nNay có ông Nguyễn Tài Trực là người tính hạnh, thuận hòa, lành hiền, phúc hậu, có lòng nhớ đến công đức của tổ tiên. Nên tưởng tượng, nước có ghi sử, nhà có phả chép, như cây có gốc, như nước có nguồn. Người ta phải có tổ tiên, gốc tích, nhớ ơn tiên tổ, công phu tu đức, gây dựng nên nhân.\n\nVậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn Tài Mến và con trai là Nguyễn Tài Tuấn cùng gia tộc, chiếu theo tôn đồ thế thứ, tên tuổi tổ tiên, mồ mả giỗ tết, nội ngoại gần xa lập thành gia phả ghi chép tường minh để con cháu lưu truyền vĩnh viễn.","will":"Nguyên hài cốt của họ Nguyễn Tài có 8 ngôi, mộ táng tại thửa ruộng như khẩu súng lục, gối đầu lên thửa ruộng vuông, hình chữ nhật cao nhất gò Đồng Đồng ở thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây (mặt hướng Đông nhìn ra đường Yên Nội xuống Đồng Lác, lưng tựa hướng Tây)."},"members":[{"id":1,"gen":"Đời 1","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện)","spouse":"Cụ bà Nguyễn Thị Thuận (Giỗ 10/8 ÂL)","death":"05/04 ÂL","grave":"","notes":"Thủy tổ. Sinh con trai: Nguyễn Tài Thành."},{"id":2,"gen":"Đời 2","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Thành","spouse":"Cụ bà Nguyễn Quý Thị Đôn - Húy Long (Giỗ 13/9 ÂL)","death":"04/07 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Nghĩa."},{"id":3,"gen":"Đời 3","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Nghĩa (Hiệu Phúc Nghị)","spouse":"Cụ bà Nguyễn Quý Thị Nhẫn - Hiệu Phúc Nhân (Giỗ 15/11 ÂL)","death":"Chưa rõ","grave":"","notes":"Sinh con trai: Nguyễn Tài Tiệm."},{"id":4,"gen":"Đời 4","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Tiệm","spouse":"Cụ bà Nguyễn Quý Thị Thơm - Hiệu Tư Xum (Giỗ 08/10 ÂL)","death":"03/07 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Nhượng."},{"id":5,"gen":"Đời 5","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Nhượng (Hiệu Phúc Suy)","spouse":"Cụ bà Nguyễn Quý Thị Xương - Hiệu Rượu Trung (Giỗ 18/4 ÂL)","death":"18/10 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Kiêu."},{"id":6,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Tài Kiêu","spouse":"","death":"17/03 ÂL","grave":"","notes":"Trưởng chi thứ Nguyễn Tài Cờ phụng sự Chi Ất từ đời thứ 6."},{"id":7,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Quý Công Tài Lý","spouse":"Cụ bà Nguyễn Thị Tuấn","death":"27/07 ÂL","grave":"","notes":"Tiền nhân Chi Giáp."},{"id":8,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Quý Công Tài Tình","spouse":"Cụ bà Nguyễn Thị Phúc (Giỗ 27/3 ÂL); Vợ lẽ: Nguyễn Quý Thị Đẩu (Giỗ 15/5 ÂL)","death":"17/05 ÂL","grave":"","notes":"Bác họ Chi Giáp. Con gái: Nguyễn Thị Mùi (Giỗ 22/7 ÂL)."},{"id":9,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Tài Thái (Hiệu Thuần Thục)","spouse":"","death":"16/05 ÂL","grave":"","notes":"Bác họ Chi Giáp."},{"id":10,"gen":"Đời 6","branch":"Chi Giáp","name":"Các Bà Cô (Chi trưởng phụng sự)","spouse":"","death":"30/8, 10/4, 10/7, 29/9 ÂL","grave":"","notes":"Nguyễn Diệu Đạt (30/8), Hiệu Diệu Tĩnh (10/4), Nguyễn Thị Hảo (10/7), Nguyễn Thị Đỏ (10/7), Nguyễn Thị Đỏ (29/9)."},{"id":11,"gen":"Đời 6","branch":"Chi Giáp","name":"Nguyễn Tài Vuông & Nguyễn Tài Miện","spouse":"","death":"","grave":"","notes":"Con ông Nguyễn Quý Công Tài. Ông Vuông sinh bà Đồ Cả. Ông Miện sinh bà Phó Nhuế (sinh ông Nguyễn Đình Tân)."},{"id":12,"gen":"Đời 7","branch":"Chi Giáp","name":"Ông Nguyễn Tài Tiềm & Bà Nguyễn Thị Vuông","spouse":"Chồng bà Vuông: Ông Nguyễn Đa","death":"","grave":"","notes":"Con nuôi của ông Nguyễn Tài Vuông."},{"id":13,"gen":"Đời 8","branch":"Chi Giáp","name":"Các con ông Nguyễn Tài Tiềm","spouse":"","death":"","grave":"","notes":"3 con trai: Nguyễn Tài Tuyển, Nguyễn Tài Giao, Nguyễn Tài Tình. 2 con gái: Nguyễn Thị Ong (lấy ông Hai Lô), Nguyễn Thị Thịnh (lấy ông Ước)."},{"id":14,"gen":"Đời 6","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Ky (Hiệu Phúc Cơ)","spouse":"Cụ bà Nguyễn Quý Thị Chới (Giỗ 15/10 ÂL - Ngôi 01)","death":"18/10 ÂL","grave":"Bà Chới: Ngôi 01 Gò Đồng Đồng","notes":"Khởi tổ Chi Ất (con thứ 3 cụ Nhượng). Sinh 3 con: Nguyễn Tài Cờ, Nguyễn Thị Hai (giỗ 28/4, lấy ông Nguyễn Đình Mẫn), Nguyễn Tài Căn."},{"id":15,"gen":"Đời 7","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Cờ (Hiệu Phúc Miêu)","spouse":"Cụ bà Nguyễn Quý Thị ... (Giỗ 15/4 ÂL)","death":"08/12 ÂL","grave":"","notes":"Làm tới Phó quản (Thượng sĩ), tướng võ. Sinh 2 con gái: Nguyễn Thị Uông (lấy ông Nguyễn Trọng Niêm, sinh Nguyễn Trọng Tố) và Nguyễn Thị Phi."},{"id":16,"gen":"Đời 7","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Căn","spouse":"Cụ bà Nguyễn Quý Thị Ba (Giỗ 04/12 ÂL - Ngôi 08)","death":"18/01 ÂL","grave":"Ngôi 02 & 08 Gò Đồng Đồng","notes":"Sinh 4 con trai: Nguyễn Tài Thu, Nguyễn Tài Thường, Nguyễn Tài Trung, Nguyễn Tài Trực."},{"id":17,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Thu","spouse":"Bà Nguyễn Thị Nhớn (Giỗ 25/5 ÂL - Ngôi 04)","death":"28/03 ÂL","grave":"Ngôi 03 & 04 Gò Đồng Đồng","notes":"Bà Nhớn là con cụ Nguyễn Quang Chú. Sinh 1 con gái: Nguyễn Thị Tuyết."},{"id":18,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Thường","spouse":"Vợ cả: Nguyễn Thị Phái (12/11 - Ngôi 06); Vợ kế: Nguyễn Thị Ất (12/10 - Ngôi 11)","death":"12/10 ÂL","grave":"Ngôi 05, 06, 11 Gò Đồng Đồng","notes":"Bà Phái sinh 9 lần không nuôi được. Bà Ất sinh con trai duy nhất là Nguyễn Tài Mến (1947)."},{"id":19,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Trung","spouse":"Bà Nguyễn Thị Tẽo","death":"15/10 ÂL","grave":"","notes":"Sinh con gái: Nguyễn Thị Chính. Ông đi làm ăn trong Nam Kỳ; bà Tẽo tái giá với ông Nguyễn Văn Cam sinh ông Nguyễn Văn Bê."},{"id":20,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Trực","spouse":"Bà Nguyễn Thị Tùy (Giỗ 09/12 ÂL - Ngôi 07)","death":"02/07 ÂL","grave":"Ngôi 09 & 07 Gò Đồng Đồng","notes":"Bà Tùy con cụ Nguyễn Nhã Hách. Sinh 2 con trai: Nguyễn Tài Tuấn, Nguyễn Tài Mễ."},{"id":21,"gen":"Đời 9","branch":"Chi Ất","name":"Bà Nguyễn Thị Tuyết (SN 1938)","spouse":"Ông Nguyễn Quang Kiệm (SN 1938)","death":"","grave":"","notes":"Cư trú: 71/20 hẻm 71 Cộng Hòa, P.4, Q.Bình Thạnh, TP.HCM. Sinh 3 con gái: Nguyễn Thị Huệ/Liên (1960), Nguyễn Thị Thanh Hoàn (1976), Nguyễn Thị Xuân Hoài (1979)."},{"id":22,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Mến (SN 12/7/1947)","spouse":"Bà Nguyễn Thị Rỗi (SN 1950)","death":"12/12/2017 (25/10 Đinh Dậu)","grave":"","notes":"Trưởng họ. Bà Rỗi con cụ Nguyễn Nhã Nghĩa & Nguyễn Thị Nhàn. Sinh 4 con: Nguyễn Thị Thanh (1972), Nguyễn Tài Thành (1975), Nguyễn Thị Lan (1977), Nguyễn Thị Loan (1980)."},{"id":23,"gen":"Đời 9","branch":"Chi Ất","name":"Bà Nguyễn Thị Chính","spouse":"Chồng đầu: Nguyễn Hiền Kham (Liệt sĩ); Chồng sau: Nguyễn Tài Sổ","death":"","grave":"","notes":"Sinh 3 con gái với ông Sổ: Nguyễn Thị Quyên, Nguyễn Thị Xuyến, Nguyễn Thị Yên."},{"id":24,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Tuấn (SN 1940)","spouse":"Bà Nguyễn Thị Lý (SN 1937)","death":"","grave":"Quy hoạch Gò Đồng Đồng","notes":"Con trưởng ông Trực. Sinh 6 con: Nguyễn Thị Luyến (1959), Nguyễn Thị Uyên (1961), Nguyễn Thị Duyên (1964), Nguyễn Thị Tuyến (1966), Nguyễn Tài Lực (1969), Nguyễn Tài Hùng (1971)."},{"id":25,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Mễ (SN 1947)","spouse":"Bà Nguyễn Thị Nhung (Quê Thiệu Yên, Thiệu Hóa, Thanh Hóa)","death":"","grave":"","notes":"Con thứ ông Trực. Sinh 2 con trai: Nguyễn Tài Dũng (Nguyễn Đông Tùng), Nguyễn Tài Trí."},{"id":26,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Thành, sinh ngày 03/3/1975 (Con trai của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Khuất Thị Phương Hoan, sinh ngày 28/4/1975 (Con gái Ông Khuất Hữu Hạng & bà Nguyễn Thị Hồng ở thôn Bướm, xã Thọ Lộc, huyện Phúc Thọ, Hà Nội)","death":"","grave":"","notes":"* Các con:\n1- Nguyễn Hương Giang, sinh ngày 29/3/2001\n2- Nguyễn Ngọc Bích, sinh ngày 17/9/2003\n3- Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016\n* Tiểu sử:"},{"id":27,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Thanh, sinh ngày 22/02/1972 (Con gái lớn của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"","death":"","grave":"","notes":"Bà không lấy chồng, sống cùng bố, mẹ làm ruộng tại Thôn Dương Cốc"},{"id":28,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Lan, sinh ngày 09/11/1977 (Con gái thứ 2 của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Lê Hiền Chiến (Con trai thứ 2 ông Lê Hiền Khích và bà Nguyễn Thị Chắt ở xóm 2 thôn Dương Cốc)","death":"","grave":"","notes":"Sinh được 2 con trai là Lê Hiền Hiếu và Lê Hiền Nam"},{"id":29,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Loan, sinh ngày 25/8/1980 (Con gái thứ 3 của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Thiệu Đình Cường, sinh năm 1977, quê ở huyện Triệu Sơn, tỉnh Thanh Hoá","death":"","grave":"","notes":"Sinh được 01 người con trai là Thiệu Đình Thịnh và 01 con gái là Thiệu Hương"},{"id":30,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái lớn của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":31,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Ngọc Bích, sinh ngày 17/9/2003 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái thứ 2 của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":32,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con trai của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":33,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Luyến, sinh ngày.... tháng.... năm 1959 (Con gái lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Đình Trường, sinh ngày.... (Con của cụ Nguyễn Đình... và bà Nguyễn Thị....)","death":"","grave":"","notes":"Sinh được 2 người con trai là........"},{"id":34,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Uyên, sinh ngày.... tháng.... năm 1961 (Con gái thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Đình Cảnh, sinh ngày ....(con của cụ ông Nguyễn Đình... và bà Nguyễn Thị....","death":"","grave":"","notes":"Sinh được 01 người con là:.......... và 01 người con gái là:......."},{"id":35,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Duyên, sinh ngày.... tháng.... năm 1964 (Con gái thứ 3 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Nhà Bình, sinh.....(con của ông Nguyễn Nhã .... và bà Nguyễn Thị.....","death":"","grave":"","notes":"Sinh được 2 người con gái là:........"},{"id":36,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Tuyến, sinh ngày.... tháng.... năm 1966 (Con gái thứ 4 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn......( Con ông bà..... ở đâu......?)","death":"","grave":"","notes":"Sinh được 02 người con trai là:"},{"id":37,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Lực, sinh ngày.... tháng.... năm 1969 (Con trai lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Thị Thanh, sinh ..... (con gái của ông Nguyễn Khắc..... và bà Nguyễn Thị....)","death":"","grave":"","notes":"Sinh được 3 người con là: Nguyễn Tài Đức, Nguyễn Thanh Hà, Nguyễn Tài Hưng"},{"id":38,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Hùng, sinh ngày.... tháng.... năm 1971 (Con trai thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Thanh, sinh ngày...... (con của ai? ở đâu?)","death":"","grave":"","notes":"Sinh được mấy người con? tên gì?"},{"id":39,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Đông Tùng, sinh ngày.... tháng.... năm (Con lớn của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)","spouse":"Nguyễn Thị......., sinh ngày....... (con ai? ở đâu?","death":"","grave":"","notes":"Sinh được mấy người con? ở đâu?"},{"id":40,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Trí, sinh ngày.... tháng.... năm (Con trai thứ 2 của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)","spouse":"Nguyễn Thị....., sinh ngày.... (con của ai? ở đâu)","death":"","grave":"","notes":"Sinh được mấy người con, tên gì, đang ở đâu?"},{"id":41,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Đức, sinh ngày.... (con trai lớn của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"Nguyễn Thị Ngọc, sinh ngày........(con nhà ai, ở đâu)","death":"","grave":"","notes":"Sinh được 3 người con là: Nguyễn Thị Thỏ, Nguyễn Thị Sóc và Nguyễn Tài...."},{"id":42,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Thanh Hà, sinh ngày..... (con gái của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"","death":"","grave":"","notes":"Đang ê"},{"id":43,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Hưng, sinh ngày.....(con trai thứ 2 của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"","death":"","grave":"","notes":""},{"id":44,"gen":"Đời 12","branch":"Chi Ất","name":"Nguyễn Tài......, sinh ngày..... (con trai của Ông Nguyễn Tài Đức và bà Nguyễn Thị Ngọc)","spouse":"","death":"","grave":"","notes":""}],"graves":[{"num":"Ngôi 01","person":"Cụ bà Nguyễn Quý Thị Chới","note":"Vợ cụ Nguyễn Tài Ky (Đời 6)"},{"num":"Ngôi 02","person":"Cụ ông Nguyễn Quý Công Tài Căn","note":"Đời 7 - Chi Ất"},{"num":"Ngôi 03","person":"Ông Nguyễn Tài Thu","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 04","person":"Bà Nguyễn Thị Nhớn","note":"Vợ ông Nguyễn Tài Thu"},{"num":"Ngôi 05","person":"Ông Nguyễn Tài Thường","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 06","person":"Bà Nguyễn Thị Phái","note":"Vợ cả ông Nguyễn Tài Thường"},{"num":"Ngôi 07","person":"Bà Nguyễn Thị Tùy","note":"Vợ ông Nguyễn Tài Trực"},{"num":"Ngôi 08","person":"Cụ bà Nguyễn Quý Thị Ba","note":"Vợ cụ Nguyễn Tài Căn"},{"num":"Ngôi 09","person":"Ông Nguyễn Tài Trực","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 10","person":"Bà Nguyễn Thị Ất","note":"Vợ kế ông Nguyễn Tài Thường"},{"num":"Ngôi 11","person":"Nguyễn Tài Mến","note":"Đời thứ 9 - chi Ất, con trai cụ Nguyễn Tài Thường & bà Nguyễn Thị Ất"},{"num":"Ngôi số 12","person":"Ông Nguyễn Tài Tuấn","note":"Con trai cụ Nguyễn Tài Trực và bà Nguyễn Thị Tuỳ"},{"num":"Ngôi số 13","person":"Cụ bà: Nguyễn Thị Lý","note":"Vợ ông Nguyễn Tài Tuấn (Nguyễn Tài Khí)"}]}</script>
+<script id="embedded-data" type="application/json">{"intro":{"title":"GIA PHẢ ĐIỆN TỬ: HỌ NGUYỄN TÀI","address":"Thôn Dương Cốc, Xã Đồng Quang, Huyện Quốc Oai, Tỉnh Hà Tây","date":"Ngày 01 tháng 11 năm Kỷ Dậu (Âm lịch) – tức ngày 09/12/1969 (Dương lịch)","head":"Ông Nguyễn Tài Mến","preface":"Tương truyền xưa kia, dòng họ Nguyễn Tài tại thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây vốn có bộ gia phả bằng chữ Hán ghi chép rất rành mạch. Tiếc thay, qua bao biến thiên thời cuộc, cuốn phả cổ ấy đã bị thất lạc, duy chỉ còn giữ lại được một quyển biên chép ngày giỗ của Chi Giáp. Riêng Chi Ất (tức chi nhà) chỉ còn lưu truyền qua lời kể miệng, thiếu vắng văn tự, bút tích nên con cháu khó bề tường tận cội nguồn.\nThấm nhuần đạo lý “Nước có sử, nhà có phả”, “Cây có gốc, nước có nguồn”, người sống ở đời phải biết khắc ghi công ơn sinh thành, dưỡng dục và công phu tu đức gây dựng cơ nghiệp của tiên tổ. Nay trong họ có ông Nguyễn Tài Trực – bậc trưởng thượng tính tình hiền hậu, thuận hòa, luôn nặng lòng với tổ tiên – đứng ra khởi xướng. Ông đã cùng cháu trưởng là Nguyễn Tài Mến, con trai là Nguyễn Tài Tuấn và toàn thể gia tộc đồng lòng họp bàn, đối chiếu tôn đồ thế thứ, hệ thống lại đầy đủ tên tuổi, thứ bậc các bậc tiền nhân, vị trí phần mộ, ngày giỗ chạp cùng thân tộc nội ngoại gần xa.\nCuốn gia phả này được biên soạn tường minh với tâm nguyện giữ gìn huyết mạch, làm điểm tựa tinh thần để con cháu muôn đời sau soi vào mà tưởng nhớ, đoàn kết và lưu truyền vĩnh viễn.","will":"Phần mộ tổ tiên họ Nguyễn Tài gồm 8 ngôi, được an táng tại thửa ruộng có dáng như khẩu súng lục, thế gối đầu lên thửa ruộng vuông hình chữ nhật nằm ở vị trí cao nhất của gò Đồng Đồng, thuộc thôn Dương Cốc, xã Đồng Quang, huyện Quốc Oai, tỉnh Hà Tây. Khu mộ tọa theo thế lưng tựa hướng Tây, mặt quay về hướng Đông, trông thẳng ra đường Yên Nội chạy xuống Đồng Lác."},"members":[{"id":1,"gen":"Đời 1","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện)","spouse":"Cụ bà Nguyễn Thị Thuận (Giỗ 10/8 ÂL)","death":"05/04 ÂL","grave":"","notes":"Thủy tổ. Sinh con trai: Nguyễn Tài Thành..................................."},{"id":2,"gen":"Đời 2","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Thành","spouse":"Cụ bà Nguyễn Quý Thị Đôn - Húy Long (Giỗ 13/9 ÂL)","death":"04/07 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Nghĩa."},{"id":3,"gen":"Đời 3","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Nghĩa (Hiệu Phúc Nghị)","spouse":"Cụ bà Nguyễn Quý Thị Nhẫn - Hiệu Phúc Nhân (Giỗ 15/11 ÂL)","death":"Chưa rõ","grave":"","notes":"Sinh con trai: Nguyễn Tài Tiệm."},{"id":4,"gen":"Đời 4","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Tiệm","spouse":"Cụ bà Nguyễn Quý Thị Thơm - Hiệu Tư Xum (Giỗ 08/10 ÂL)","death":"03/07 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Nhượng."},{"id":5,"gen":"Đời 5","branch":"Nguồn cội chung","name":"Cụ ông Nguyễn Quý Công Tài Nhượng (Hiệu Phúc Suy)","spouse":"Cụ bà Nguyễn Quý Thị Xương - Hiệu Rượu Trung (Giỗ 18/4 ÂL)","death":"18/10 ÂL","grave":"","notes":"Sinh con trai: Nguyễn Tài Kiêu."},{"id":6,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Tài Kiêu","spouse":"","death":"17/03 ÂL","grave":"","notes":"Trưởng chi thứ Nguyễn Tài Cờ phụng sự Chi Ất từ đời thứ 6."},{"id":7,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Quý Công Tài Lý","spouse":"Cụ bà Nguyễn Thị Tuấn","death":"27/07 ÂL","grave":"","notes":"Tiền nhân Chi Giáp."},{"id":8,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Quý Công Tài Tình","spouse":"Cụ bà Nguyễn Thị Phúc (Giỗ 27/3 ÂL); Vợ lẽ: Nguyễn Quý Thị Đẩu (Giỗ 15/5 ÂL)","death":"17/05 ÂL","grave":"","notes":"Bác họ Chi Giáp. Con gái: Nguyễn Thị Mùi (Giỗ 22/7 ÂL)."},{"id":9,"gen":"Đời 6","branch":"Chi Giáp","name":"Cụ ông Nguyễn Tài Thái (Hiệu Thuần Thục)","spouse":"","death":"16/05 ÂL","grave":"","notes":"Bác họ Chi Giáp."},{"id":10,"gen":"Đời 6","branch":"Chi Giáp","name":"Các Bà Cô (Chi trưởng phụng sự)","spouse":"","death":"30/8, 10/4, 10/7, 29/9 ÂL","grave":"","notes":"Nguyễn Diệu Đạt (30/8), Hiệu Diệu Tĩnh (10/4), Nguyễn Thị Hảo (10/7), Nguyễn Thị Đỏ (10/7), Nguyễn Thị Đỏ (29/9)."},{"id":11,"gen":"Đời 6","branch":"Chi Giáp","name":"Nguyễn Tài Vuông & Nguyễn Tài Miện","spouse":"","death":"","grave":"","notes":"Con ông Nguyễn Quý Công Tài. Ông Vuông sinh bà Đồ Cả. Ông Miện sinh bà Phó Nhuế (sinh ông Nguyễn Đình Tân)."},{"id":12,"gen":"Đời 7","branch":"Chi Giáp","name":"Ông Nguyễn Tài Tiềm & Bà Nguyễn Thị Vuông","spouse":"Chồng bà Vuông: Ông Nguyễn Đa","death":"","grave":"","notes":"Con nuôi của ông Nguyễn Tài Vuông."},{"id":13,"gen":"Đời 8","branch":"Chi Giáp","name":"Các con ông Nguyễn Tài Tiềm","spouse":"","death":"","grave":"","notes":"3 con trai: Nguyễn Tài Tuyển, Nguyễn Tài Giao, Nguyễn Tài Tình. 2 con gái: Nguyễn Thị Ong (lấy ông Hai Lô), Nguyễn Thị Thịnh (lấy ông Ước)."},{"id":14,"gen":"Đời 6","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Ky (Hiệu Phúc Cơ)","spouse":"Cụ bà Nguyễn Quý Thị Chới (Giỗ 15/10 ÂL - Ngôi 01)","death":"18/10 ÂL","grave":"Bà Chới: Ngôi 01 Gò Đồng Đồng","notes":"Khởi tổ Chi Ất (con thứ 3 cụ Nhượng). Sinh 3 con: Nguyễn Tài Cờ, Nguyễn Thị Hai (giỗ 28/4, lấy ông Nguyễn Đình Mẫn), Nguyễn Tài Căn."},{"id":15,"gen":"Đời 7","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Cờ (Hiệu Phúc Miêu)","spouse":"Cụ bà Nguyễn Quý Thị ... (Giỗ 15/4 ÂL)","death":"08/12 ÂL","grave":"","notes":"Làm tới Phó quản (Thượng sĩ), tướng võ. Sinh 2 con gái: Nguyễn Thị Uông (lấy ông Nguyễn Trọng Niêm, sinh Nguyễn Trọng Tố) và Nguyễn Thị Phi."},{"id":16,"gen":"Đời 7","branch":"Chi Ất","name":"Cụ ông Nguyễn Quý Công Tài Căn","spouse":"Cụ bà Nguyễn Quý Thị Ba (Giỗ 04/12 ÂL - Ngôi 08)","death":"18/01 ÂL","grave":"Ngôi 02 & 08 Gò Đồng Đồng","notes":"Sinh 4 con trai: Nguyễn Tài Thu, Nguyễn Tài Thường, Nguyễn Tài Trung, Nguyễn Tài Trực."},{"id":17,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Thu","spouse":"Bà Nguyễn Thị Nhớn (Giỗ 25/5 ÂL - Ngôi 04)","death":"28/03 ÂL","grave":"Ngôi 03 & 04 Gò Đồng Đồng","notes":"Bà Nhớn là con cụ Nguyễn Quang Chú. Sinh 1 con gái: Nguyễn Thị Tuyết."},{"id":18,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Thường","spouse":"Vợ cả: Nguyễn Thị Phái (12/11 - Ngôi 06); Vợ kế: Nguyễn Thị Ất (12/10 - Ngôi 11)","death":"12/10 ÂL","grave":"Ngôi 05, 06, 11 Gò Đồng Đồng","notes":"Bà Phái sinh 9 lần không nuôi được. Bà Ất sinh con trai duy nhất là Nguyễn Tài Mến (1947)."},{"id":19,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Trung","spouse":"Bà Nguyễn Thị Tẽo","death":"15/10 ÂL","grave":"","notes":"Sinh con gái: Nguyễn Thị Chính. Ông đi làm ăn trong Nam Kỳ; bà Tẽo tái giá với ông Nguyễn Văn Cam sinh ông Nguyễn Văn Bê."},{"id":20,"gen":"Đời 8","branch":"Chi Ất","name":"Ông Nguyễn Tài Trực","spouse":"Bà Nguyễn Thị Tùy (Giỗ 09/12 ÂL - Ngôi 07)","death":"02/07 ÂL","grave":"Ngôi 09 & 07 Gò Đồng Đồng","notes":"Bà Tùy con cụ Nguyễn Nhã Hách. Sinh 2 con trai: Nguyễn Tài Tuấn, Nguyễn Tài Mễ."},{"id":21,"gen":"Đời 9","branch":"Chi Ất","name":"Bà Nguyễn Thị Tuyết (SN 1938)","spouse":"Ông Nguyễn Quang Kiệm (SN 1938)","death":"","grave":"","notes":"Cư trú: 71/20 hẻm 71 Cộng Hòa, P.4, Q.Bình Thạnh, TP.HCM. Sinh 3 con gái: Nguyễn Thị Huệ/Liên (1960), Nguyễn Thị Thanh Hoàn (1976), Nguyễn Thị Xuân Hoài (1979)."},{"id":22,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Mến (SN 12/7/1947)","spouse":"Bà Nguyễn Thị Rỗi (SN 1950)","death":"12/12/2017 (25/10 Đinh Dậu)","grave":"Gò Đồng Đồng/Số mộ 11","notes":"Trưởng họ. Bà Rỗi con cụ Nguyễn Nhã Nghĩa & Nguyễn Thị Nhàn. Sinh 4 con: Nguyễn Thị Thanh (1972), Nguyễn Tài Thành (1975), Nguyễn Thị Lan (1977), Nguyễn Thị Loan (1980)."},{"id":23,"gen":"Đời 9","branch":"Chi Ất","name":"Bà Nguyễn Thị Chính","spouse":"Chồng đầu: Nguyễn Hiền Kham (Liệt sĩ); Chồng sau: Nguyễn Tài Sổ","death":"","grave":"","notes":"Sinh 3 con gái với ông Sổ: Nguyễn Thị Quyên, Nguyễn Thị Xuyến, Nguyễn Thị Yên."},{"id":24,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Tuấn (SN 1940)","spouse":"Bà Nguyễn Thị Lý (SN 1937)","death":"15/8 ÂL","grave":"Gò Đồng Đồng/Số mộ 12","notes":"Con trưởng ông Trực. Sinh 6 con: Nguyễn Thị Luyến (1959), Nguyễn Thị Uyên (1961), Nguyễn Thị Duyên (1964), Nguyễn Thị Tuyến (1966), Nguyễn Tài Lực (1969), Nguyễn Tài Hùng (1971)."},{"id":25,"gen":"Đời 9","branch":"Chi Ất","name":"Ông Nguyễn Tài Mễ (SN 1947)","spouse":"Bà Nguyễn Thị Nhung (Quê Thiệu Yên, Thiệu Hóa, Thanh Hóa)","death":"","grave":"","notes":"Con thứ ông Trực. Sinh 2 con trai: Nguyễn Tài Dũng (Nguyễn Đông Tùng), Nguyễn Tài Trí."},{"id":26,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Thành, sinh ngày 03/3/1975 (Con trai của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Khuất Thị Phương Hoan, sinh ngày 28/4/1975 (Con gái Ông Khuất Hữu Hạng & bà Nguyễn Thị Hồng ở thôn Bướm, xã Thọ Lộc, huyện Phúc Thọ, Hà Nội)","death":"","grave":"","notes":"* Các con:\n1- Nguyễn Hương Giang, sinh ngày 29/3/2001\n2- Nguyễn Ngọc Bích, sinh ngày 17/9/2003\n3- Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016\n* Tiểu sử:"},{"id":27,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Thanh, sinh ngày 22/02/1972 (Con gái lớn của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"","death":"","grave":"","notes":"Bà không lấy chồng, sống cùng bố, mẹ làm ruộng tại Thôn Dương Cốc"},{"id":28,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Lan, sinh ngày 09/11/1977 (Con gái thứ 2 của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Lê Hiền Chiến (Con trai thứ 2 ông Lê Hiền Khích và bà Nguyễn Thị Chắt ở xóm 2 thôn Dương Cốc)","death":"","grave":"","notes":"Sinh được 2 con trai là Lê Hiền Hiếu và Lê Hiền Nam"},{"id":29,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Loan, sinh ngày 25/8/1980 (Con gái thứ 3 của ông Nguyễn Tài Mến & bà Nguyễn Thị Rỗi)","spouse":"Thiệu Đình Cường, sinh năm 1977, quê ở huyện Triệu Sơn, tỉnh Thanh Hoá","death":"","grave":"","notes":"Sinh được 01 người con trai là Thiệu Đình Thịnh và 01 con gái là Thiệu Hương"},{"id":30,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái lớn của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":31,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Ngọc Bích, sinh ngày 17/9/2003 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con gái thứ 2 của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":32,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Bảo Sơn, sinh ngày 26/01/2016 (Nguyễn Hương Giang, sinh ngày 29/3/2001 (Con trai của ông Nguyễn Tài Thành và bà Khuất Thị Phương Hoan)","spouse":"","death":"","grave":"","notes":""},{"id":33,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Luyến, sinh ngày.... tháng.... năm 1959 (Con gái lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Đình Trường, sinh ngày.... (Con của cụ Nguyễn Đình... và bà Nguyễn Thị....)","death":"","grave":"","notes":"Sinh được 2 người con trai là........"},{"id":34,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Uyên, sinh ngày.... tháng.... năm 1961 (Con gái thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Đình Cảnh, sinh ngày ....(con của cụ ông Nguyễn Đình... và bà Nguyễn Thị....","death":"","grave":"","notes":"Sinh được 01 người con là:.......... và 01 người con gái là:......."},{"id":35,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Duyên, sinh ngày.... tháng.... năm 1964 (Con gái thứ 3 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Nhà Bình, sinh.....(con của ông Nguyễn Nhã .... và bà Nguyễn Thị.....","death":"","grave":"","notes":"Sinh được 2 người con gái là:........"},{"id":36,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Thị Tuyến, sinh ngày.... tháng.... năm 1966 (Con gái thứ 4 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn......( Con ông bà..... ở đâu......?)","death":"","grave":"","notes":"Sinh được 02 người con trai là:"},{"id":37,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Lực, sinh ngày.... tháng.... năm 1969 (Con trai lớn của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Thị Thanh, sinh ..... (con gái của ông Nguyễn Khắc..... và bà Nguyễn Thị....)","death":"","grave":"","notes":"Sinh được 3 người con là: Nguyễn Tài Đức, Nguyễn Thanh Hà, Nguyễn Tài Hưng"},{"id":38,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Hùng, sinh ngày.... tháng.... năm 1971 (Con trai thứ 2 của ông Nguyễn Tài Tuấn và bà Nguyễn Thị Lý)","spouse":"Nguyễn Thanh, sinh ngày...... (con của ai? ở đâu?)","death":"","grave":"","notes":"Sinh được mấy người con? tên gì?"},{"id":39,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Đông Tùng, sinh ngày.... tháng.... năm (Con trai lớn của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)","spouse":"Nguyễn Thị......., sinh ngày....... (con ai? ở đâu?","death":"","grave":"","notes":"Sinh được mấy người con? ở đâu?"},{"id":40,"gen":"Đời 10","branch":"Chi Ất","name":"Nguyễn Tài Trí, sinh ngày.... tháng.... năm (Con trai thứ 2 của ông Nguyễn Tài Mễ và bà Nguyễn Thị Nhung)","spouse":"Nguyễn Thị....., sinh ngày.... (con của ai? ở đâu)","death":"","grave":"","notes":"Sinh được mấy người con, tên gì, đang ở đâu?"},{"id":41,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Đức, sinh ngày.... (con trai lớn của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"Nguyễn Thị Ngọc, sinh ngày........(con nhà ai, ở đâu)","death":"","grave":"","notes":"Sinh được 3 người con là: Nguyễn Thị Thỏ, Nguyễn Thị Sóc và Nguyễn Tài...."},{"id":42,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Thanh Hà, sinh ngày..... (con gái của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"","death":"","grave":"","notes":"Đang ê"},{"id":43,"gen":"Đời 11","branch":"Chi Ất","name":"Nguyễn Tài Hưng, sinh ngày.....(con trai thứ 2 của ông Nguyễn Tài Lực và bà Nguyễn Thị Thanh)","spouse":"","death":"","grave":"","notes":""},{"id":44,"gen":"Đời 12","branch":"Chi Ất","name":"Nguyễn Tài......, sinh ngày..... (con trai của Ông Nguyễn Tài Đức và bà Nguyễn Thị Ngọc)","spouse":"","death":"","grave":"","notes":""}],"graves":[{"num":"Ngôi 01","person":"Cụ bà Nguyễn Quý Thị Chới","note":"Vợ cụ Nguyễn Tài Ky (Đời 6)"},{"num":"Ngôi 02","person":"Cụ ông Nguyễn Quý Công Tài Căn","note":"Đời 7 - Chi Ất"},{"num":"Ngôi 03","person":"Ông Nguyễn Tài Thu","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 04","person":"Bà Nguyễn Thị Nhớn","note":"Vợ ông Nguyễn Tài Thu"},{"num":"Ngôi 05","person":"Ông Nguyễn Tài Thường","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 06","person":"Bà Nguyễn Thị Phái","note":"Vợ cả ông Nguyễn Tài Thường"},{"num":"Ngôi 07","person":"Bà Nguyễn Thị Tùy","note":"Vợ ông Nguyễn Tài Trực"},{"num":"Ngôi 08","person":"Cụ bà Nguyễn Quý Thị Ba","note":"Vợ cụ Nguyễn Tài Căn"},{"num":"Ngôi 09","person":"Ông Nguyễn Tài Trực","note":"Đời 8 - Chi Ất"},{"num":"Ngôi 10","person":"Bà Nguyễn Thị Ất","note":"Vợ kế ông Nguyễn Tài Thường"},{"num":"Ngôi 11","person":"Nguyễn Tài Mến","note":"Đời thứ 9 - chi Ất, con trai cụ Nguyễn Tài Thường & bà Nguyễn Thị Ất"},{"num":"Ngôi số 12","person":"Ông Nguyễn Tài Tuấn","note":"Con trai cụ Nguyễn Tài Trực và bà Nguyễn Thị Tuỳ"},{"num":"Ngôi số 13","person":"Cụ bà: Nguyễn Thị Lý","note":"Vợ ông Nguyễn Tài Tuấn (Nguyễn Tài Khí)"}]}</script>
 <script>
   const STORAGE_KEY = 'gia_pha_nguyen_tai_v1';
   const defaultData = JSON.parse(document.getElementById('embedded-data').textContent);
@@ -756,4 +1764,1006 @@ Vậy con cháu phồn thịnh, mới bàn với cháu trưởng là Nguyễn T�
   renderAll();
 </script>
 
-</body></html>
+<script>(function(){const st=document.createElement('style');st.textContent='.bio-hover{position:relative;display:inline-block;cursor:pointer}.bio-hover-name{color:#8B1E1E;border-bottom:1px dashed #8B1E1E}.bio-card{visibility:hidden;opacity:0;position:absolute;left:0;top:100%;margin-top:6px;width:310px;background:#FFFDF9;color:#2C221E;border:2px solid #C59B27;border-radius:8px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:9999;font-weight:400;font-size:.88rem;line-height:1.5;transition:opacity .2s;pointer-events:none;white-space:pre-line;text-align:left}.bio-hover:hover .bio-card{visibility:visible;opacity:1}';document.head.appendChild(st);const fn=()=>{document.querySelectorAll('#tab-members tbody tr').forEach(tr=>{const td=tr.querySelectorAll('td');if(td.length>=5){const bio=td[4].innerText.trim();if(bio&&!td[1].querySelector('.bio-hover')){td[1].innerHTML='<div class="bio-hover"><span class="bio-hover-name">'+td[1].innerHTML+'</span><div class="bio-card"><strong style="color:#8B1E1E;display:block;margin-bottom:4px">📜 Tiểu sử & Ghi chú chi tiết:</strong>'+bio+'</div></div>'}}})};fn();const tb=document.querySelector('#tab-members tbody');if(tb)new MutationObserver(fn).observe(tb,{childList:true,subtree:true})})();</script><script id="bio-modal-script">(function(){
+  if(document.getElementById('bioModal')) return;
+  const st = document.createElement('style');
+  st.textContent = '.bio-link{color:#8B1E1E;font-weight:700;cursor:pointer;text-decoration:underline dotted #C59B27;text-underline-offset:3px}.bio-link:hover{color:#5e1111;background:#FFF4E0;border-radius:4px}';
+  document.head.appendChild(st);
+
+  const modalHTML = '<div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử & Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()">💾 Lưu tiểu sử</button></div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+  let currentKey = '';
+  const getBioStore = () => {
+    try { return JSON.parse(localStorage.getItem('nguyenTaiBios') || '{}'); } catch(e) { return {}; }
+  };
+
+  window.openBioModal = function(key, name) {
+    currentKey = key;
+    document.getElementById('bioMemberLabel').innerText = 'Thành viên: ' + name;
+    const store = getBioStore();
+    const domStore = document.getElementById('bio-data-store');
+    let savedData = store;
+    if (domStore && domStore.textContent) {
+      try { savedData = Object.assign({}, JSON.parse(domStore.textContent), store); } catch(e){}
+    }
+    document.getElementById('bioTextInput').value = savedData[key] || '';
+    document.getElementById('bioModal').classList.add('open');
+  };
+
+  window.closeBioModal = function() {
+    document.getElementById('bioModal').classList.remove('open');
+  };
+
+  window.saveBioData = function() {
+    const val = document.getElementById('bioTextInput').value.trim();
+    const store = getBioStore();
+    const domStore = document.getElementById('bio-data-store');
+    let merged = {};
+    if (domStore && domStore.textContent) {
+      try { merged = JSON.parse(domStore.textContent); } catch(e){}
+    }
+    Object.assign(merged, store);
+    if (val) merged[currentKey] = val; else delete merged[currentKey];
+    localStorage.setItem('nguyenTaiBios', JSON.stringify(merged));
+    let el = document.getElementById('bio-data-store');
+    if (!el) {
+      el = document.createElement('script');
+      el.id = 'bio-data-store';
+      el.type = 'application/json';
+      document.body.appendChild(el);
+    }
+    el.textContent = JSON.stringify(merged);
+    closeBioModal();
+    bindNameClicks();
+    alert('Đã lưu tiểu sử! Nhớ bấm nút "💾 Tải file đã lưu (.html)" màu vàng phía trên để lưu cứng vào file máy tính nhé.');
+  };
+
+  const bindNameClicks = () => {
+    const store = getBioStore();
+    const domStore = document.getElementById('bio-data-store');
+    let merged = {};
+    if (domStore && domStore.textContent) {
+      try { merged = JSON.parse(domStore.textContent); } catch(e){}
+    }
+    Object.assign(merged, store);
+
+    document.querySelectorAll('#tab-members tbody tr').forEach((tr, idx) => {
+      const td = tr.querySelectorAll('td');
+      if (td.length >= 2) {
+        const gen = td[0].innerText.trim();
+        const rawName = td[1].innerText.replace(' 📝','').trim();
+        const key = gen + '_' + rawName;
+        if (!td[1].querySelector('.bio-link')) {
+          const orig = td[1].innerHTML.replace(' 📝','');
+          td[1].innerHTML = '<span class="bio-link" title="Nhấp để xem hoặc sửa tiểu sử">' + orig + '</span>';
+          td[1].querySelector('.bio-link').onclick = () => openBioModal(key, rawName + ' (' + gen + ')');
+        }
+        const link = td[1].querySelector('.bio-link');
+        if (merged[key] && !link.innerHTML.includes('📝')) {
+          link.innerHTML += ' <span title="Đã có tiểu sử">📝</span>';
+        } else if (!merged[key] && link.innerHTML.includes('📝')) {
+          link.innerHTML = link.innerHTML.replace(' <span title="Đã có tiểu sử">📝</span>', '');
+        }
+      }
+    });
+  };
+
+  bindNameClicks();
+  const tb = document.querySelector('#tab-members tbody');
+  if (tb) new MutationObserver(bindNameClicks).observe(tb, {childList:true, subtree:true});
+})();</script><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div id="pBox" style="display: flex; gap: 14px; align-items: center; background: rgb(250, 246, 240); padding: 12px; border: 1px solid rgb(226, 213, 195); border-radius: 8px; margin-bottom: 12px;"><img id="pImg" style="width:96px;height:115px;object-fit:cover;border:2px solid #C59B27;border-radius:6px;display:none"><div id="pNo" style="width:96px;height:115px;border:2px dashed #C59B27;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777;text-align:center;flex-shrink:0">Chưa có ảnh</div><div style="flex:1"><div style="font-weight:700;color:#5e1111;margin-bottom:6px">🖼️ Ảnh chân dung thành viên:</div><input type="file" id="pFile" accept="image/*" style="font-size:13px;width:100%;margin-bottom:6px"><button type="button" id="pDel" class="btn btn-del" style="display:none">Xóa ảnh</button></div></div><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;">Thành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1<br>Nguồn cội chung)</label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div id="pArea" class="photo-area"><div id="pFrame" class="photo-frame">Chưa có ảnh chân dung</div><div style="flex: 1 1 0%;"><div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: rgb(94, 17, 17);">🖼️ Ảnh chân dung thành viên:</div><input type="file" accept="image/*" style="font-size: 0.85rem; margin-bottom: 6px; width: 100%;"><button type="button" class="btn btn-del" style="display: none;">Xóa ảnh này</button></div></div><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><div class="modal-backdrop" id="bioModal"><div class="modal"><h3 id="bioModalTitle">📜 Tiểu Sử &amp; Ghi Chú Chi Tiết</h3><div class="form-group"><label id="bioMemberLabel" style="color:#5e1111;font-size:1rem;"></label><textarea id="bioTextInput" rows="7" placeholder="Nhập năm sinh - năm mất, sự nghiệp, công đức, nơi an táng hoặc ghi chú riêng cho thành viên này..."></textarea></div><div class="modal-footer"><button type="button" class="btn btn-reset" onclick="closeBioModal()">Đóng</button><button type="button" class="btn btn-add" onclick="saveBioData()" data-photo-hooked="1">💾 Lưu tiểu sử</button></div></div></div><script id="perm-photo-script">(function(){
+    document.querySelectorAll('.bio-card').forEach(e => e.remove());
+    const getP = () => {
+      let r = {};
+      const d = document.getElementById('photo-store');
+      if(d && d.textContent) try{ Object.assign(r, JSON.parse(d.textContent)); }catch(e){}
+      try{ Object.assign(r, JSON.parse(localStorage.getItem('ntPhotos')||'{}')); }catch(e){}
+      return r;
+    };
+    const setP = (k, v) => {
+      const r = getP();
+      if(v) r[k] = v; else delete r[k];
+      localStorage.setItem('ntPhotos', JSON.stringify(r));
+      let d = document.getElementById('photo-store');
+      if(!d){ d = document.createElement('script'); d.id='photo-store'; d.type='application/json'; document.body.appendChild(d); }
+      d.textContent = JSON.stringify(r);
+    };
+
+    const m = document.getElementById('bioModal');
+    if(m && !document.getElementById('pBox')){
+      const box = m.querySelector('.modal');
+      const d = document.createElement('div');
+      d.id = 'pBox';
+      d.style.cssText = 'display:flex;gap:14px;align-items:center;background:#FAF6F0;padding:12px;border:1px solid #E2D5C3;border-radius:8px;margin-bottom:12px';
+      d.innerHTML = '<img id="pImg" style="width:96px;height:115px;object-fit:cover;border:2px solid #C59B27;border-radius:6px;display:none"/><div id="pNo" style="width:96px;height:115px;border:2px dashed #C59B27;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777;text-align:center;flex-shrink:0">Chưa có ảnh</div><div style="flex:1"><div style="font-weight:700;color:#5e1111;margin-bottom:6px">🖼️ Ảnh chân dung thành viên:</div><input type="file" id="pFile" accept="image/*" style="font-size:13px;width:100%;margin-bottom:6px"/><button type="button" id="pDel" class="btn btn-del" style="display:none">Xóa ảnh</button></div>';
+      box.insertBefore(d, box.querySelector('.form-group'));
+
+      let curK = '', tmpImg = null;
+      const show = (src) => {
+        const im = document.getElementById('pImg'), no = document.getElementById('pNo'), dl = document.getElementById('pDel');
+        if(src){ im.src = src; im.style.display = 'block'; no.style.display = 'none'; dl.style.display = 'inline-block'; }
+        else { im.style.display = 'none'; no.style.display = 'flex'; dl.style.display = 'none'; }
+      };
+      document.getElementById('pDel').onclick = () => { tmpImg = ''; document.getElementById('pFile').value = ''; show(''); };
+      document.getElementById('pFile').onchange = (e) => {
+        const f = e.target.files[0]; if(!f) return;
+        const r = new FileReader();
+        r.onload = (ev) => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement('canvas');
+            const sc = Math.min(1, 260 / im.width);
+            c.width = im.width * sc; c.height = im.height * sc;
+            c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+            tmpImg = c.toDataURL('image/jpeg', 0.8);
+            show(tmpImg);
+          };
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      };
+
+      const o1 = window.openBioModal;
+      window.openBioModal = function(key, name){
+        curK = key; tmpImg = null; document.getElementById('pFile').value = '';
+        show(getP()[key] || '');
+        if(o1) o1(key, name);
+      };
+      const o2 = window.saveBioData;
+      window.saveBioData = function(){
+        if(curK && tmpImg !== null) setP(curK, tmpImg);
+        if(o2) o2();
+      };
+    }
+  })();</script><script id="bio-data-store" type="application/json">{"Đời 1\nNguồn cội chung_Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện)":"Chưa có thông tin về tiểu sử của Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện)","Đời 2\nNguồn cội chung_Cụ ông Nguyễn Quý Công Tài Thành":"888888888888"}</script><script id="nt-photo-feature">(function(){
+    const initPhoto = () => {
+      const m = document.getElementById('bioModal');
+      if(!m || document.getElementById('pBox')) return;
+      const box = m.querySelector('.modal');
+      const d = document.createElement('div');
+      d.id = 'pBox';
+      d.style.cssText = 'display:flex;gap:14px;align-items:center;background:#FAF6F0;padding:12px;border:1px solid #E2D5C3;border-radius:8px;margin-bottom:12px';
+      d.innerHTML = '<img id="pImg" style="width:96px;height:115px;object-fit:cover;border:2px solid #C59B27;border-radius:6px;display:none"/><div id="pNo" style="width:96px;height:115px;border:2px dashed #C59B27;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777;text-align:center;flex-shrink:0">Chưa có ảnh</div><div style="flex:1"><div style="font-weight:700;color:#5e1111;margin-bottom:6px">🖼️ Ảnh đại diện thành viên:</div><input type="file" id="pFile" accept="image/*" style="font-size:13px;width:100%;margin-bottom:6px"/><button type="button" id="pDel" class="btn btn-del" style="display:none">Xóa ảnh</button></div>';
+      box.insertBefore(d, box.querySelector('.form-group'));
+
+      let k = '', tmp = null;
+      const getP = () => {
+        let r = {};
+        try{ Object.assign(r, JSON.parse(document.getElementById('photo-store')?.textContent || '{}')); }catch(e){}
+        try{ Object.assign(r, JSON.parse(localStorage.getItem('ntPhotos') || '{}')); }catch(e){}
+        return r;
+      };
+      const setP = (key, v) => {
+        const r = getP();
+        if(v) r[key] = v; else delete r[key];
+        localStorage.setItem('ntPhotos', JSON.stringify(r));
+        let el = document.getElementById('photo-store');
+        if(!el){ el = document.createElement('script'); el.id = 'photo-store'; el.type = 'application/json'; document.body.appendChild(el); }
+        el.textContent = JSON.stringify(r);
+      };
+      const show = s => {
+        const im = document.getElementById('pImg'), no = document.getElementById('pNo'), dl = document.getElementById('pDel');
+        if(s){ im.src = s; im.style.display = 'block'; no.style.display = 'none'; dl.style.display = 'inline-block'; }
+        else { im.style.display = 'none'; no.style.display = 'flex'; dl.style.display = 'none'; }
+      };
+      document.getElementById('pDel').onclick = () => { tmp = ''; document.getElementById('pFile').value = ''; show(''); };
+      document.getElementById('pFile').onchange = e => {
+        const f = e.target.files[0]; if(!f) return;
+        const r = new FileReader();
+        r.onload = ev => {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement('canvas');
+            const sc = Math.min(1, 260 / im.width);
+            c.width = im.width * sc; c.height = im.height * sc;
+            c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+            tmp = c.toDataURL('image/jpeg', 0.8);
+            show(tmp);
+          };
+          im.src = ev.target.result;
+        };
+        r.readAsDataURL(f);
+      };
+      const o1 = window.openBioModal;
+      window.openBioModal = function(key, name){
+        k = key; tmp = null; document.getElementById('pFile').value = '';
+        show(getP()[key] || '');
+        if(o1) o1(key, name);
+      };
+      const o2 = window.saveBioData;
+      window.saveBioData = function(){
+        if(k && tmp !== null) setP(k, tmp);
+        if(o2) o2();
+      };
+    };
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPhoto);
+    else initPhoto();
+  })();</script><script id="nt-lotus-script">(function(){
+    if(document.getElementById('lotus-bg-wrap')) return;
+    const st = document.createElement('style');
+    st.id = 'lotus-bg-style';
+    st.textContent = `
+      body { background: radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F7EFE1 60%, #EFE2CE 100%) !important; position: relative; overflow-x: hidden; }
+      .card { background: rgba(255, 255, 255, 0.88) !important; backdrop-filter: blur(4px); }
+      table { background: rgba(255, 255, 255, 0.82) !important; }
+      tr:nth-child(even) { background: rgba(252, 249, 245, 0.78) !important; }
+      #lotus-bg-wrap {
+        position: fixed; inset: 0; pointer-events: none; z-index: -1;
+        display: flex; align-items: center; justify-content: center; overflow: hidden;
+      }
+      .lotus-svg {
+        width: min(85vw, 720px); height: min(85vw, 720px); opacity: 0.24;
+        animation: lotusFloat 9s ease-in-out infinite;
+        filter: drop-shadow(0 0 28px rgba(197, 155, 39, 0.35));
+      }
+      .lotus-halo {
+        transform-origin: 200px 200px;
+        animation: haloSpin 45s linear infinite;
+      }
+      .lotus-petals-outer {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite;
+      }
+      .lotus-petals-inner {
+        transform-origin: 200px 235px;
+        animation: petalBreathe 7s ease-in-out infinite reverse;
+      }
+      @keyframes lotusFloat {
+        0%, 100% { transform: translateY(0px) scale(1); }
+        50% { transform: translateY(-10px) scale(1.025); }
+      }
+      @keyframes haloSpin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes petalBreathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+      }
+    `;
+    document.head.appendChild(st);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'lotus-bg-wrap';
+    wrap.innerHTML = `
+      <svg class="lotus-svg" viewBox="0 0 400 400" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="lotusPink" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#E86F8A"/>
+            <stop offset="55%" stop-color="#F6B4C2"/>
+            <stop offset="100%" stop-color="#FFF3D6"/>
+          </radialGradient>
+          <radialGradient id="lotusGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE082"/>
+            <stop offset="100%" stop-color="#C59B27" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="165" fill="url(#lotusGold)" opacity="0.45"/>
+        <g class="lotus-halo" stroke="#C59B27" stroke-width="1" stroke-dasharray="4 8" fill="none" opacity="0.65">
+          <circle cx="200" cy="200" r="145"/>
+          <circle cx="200" cy="200" r="175"/>
+        </g>
+        <!-- Lá sen cách điệu phía dưới -->
+        <path d="M90,265 Q200,305 310,265 Q255,315 200,315 Q145,315 90,265 Z" fill="#6B8E6B" opacity="0.55"/>
+        <!-- Lớp cánh sen ngoài -->
+        <g class="lotus-petals-outer" fill="url(#lotusPink)" stroke="#B84A62" stroke-width="1.2">
+          <path d="M200,255 C135,245 85,205 70,165 C115,165 160,195 200,255 Z"/>
+          <path d="M200,255 C265,245 315,205 330,165 C285,165 240,195 200,255 Z"/>
+          <path d="M200,255 C145,225 110,165 110,115 C150,130 180,175 200,255 Z"/>
+          <path d="M200,255 C255,225 290,165 290,115 C250,130 220,175 200,255 Z"/>
+        </g>
+        <!-- Lớp cánh sen giữa & nhụy trung tâm -->
+        <g class="lotus-petals-inner" fill="url(#lotusPink)" stroke="#9E334B" stroke-width="1.3">
+          <path d="M200,255 C160,210 145,145 155,90 C180,115 195,165 200,255 Z"/>
+          <path d="M200,255 C240,210 255,145 245,90 C220,115 205,165 200,255 Z"/>
+          <path d="M200,255 C172,195 172,125 200,70 C228,125 228,195 200,255 Z"/>
+        </g>
+        <!-- Đài nhụy vàng -->
+        <ellipse cx="200" cy="238" rx="22" ry="8" fill="#D4A017" opacity="0.85"/>
+      </svg>
+    `;
+    document.body.appendChild(wrap);
+  })();</script><div id="lotus-bg-wrap">
+      <svg class="lotus-svg" viewBox="0 0 400 400" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="lotusPink" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#E86F8A"></stop>
+            <stop offset="55%" stop-color="#F6B4C2"></stop>
+            <stop offset="100%" stop-color="#FFF3D6"></stop>
+          </radialGradient>
+          <radialGradient id="lotusGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE082"></stop>
+            <stop offset="100%" stop-color="#C59B27" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="165" fill="url(#lotusGold)" opacity="0.45"></circle>
+        <g class="lotus-halo" stroke="#C59B27" stroke-width="1" stroke-dasharray="4 8" fill="none" opacity="0.65">
+          <circle cx="200" cy="200" r="145"></circle>
+          <circle cx="200" cy="200" r="175"></circle>
+        </g>
+        <!-- Lá sen cách điệu phía dưới -->
+        <path d="M90,265 Q200,305 310,265 Q255,315 200,315 Q145,315 90,265 Z" fill="#6B8E6B" opacity="0.55"></path>
+        <!-- Lớp cánh sen ngoài -->
+        <g class="lotus-petals-outer" fill="url(#lotusPink)" stroke="#B84A62" stroke-width="1.2">
+          <path d="M200,255 C135,245 85,205 70,165 C115,165 160,195 200,255 Z"></path>
+          <path d="M200,255 C265,245 315,205 330,165 C285,165 240,195 200,255 Z"></path>
+          <path d="M200,255 C145,225 110,165 110,115 C150,130 180,175 200,255 Z"></path>
+          <path d="M200,255 C255,225 290,165 290,115 C250,130 220,175 200,255 Z"></path>
+        </g>
+        <!-- Lớp cánh sen giữa & nhụy trung tâm -->
+        <g class="lotus-petals-inner" fill="url(#lotusPink)" stroke="#9E334B" stroke-width="1.3">
+          <path d="M200,255 C160,210 145,145 155,90 C180,115 195,165 200,255 Z"></path>
+          <path d="M200,255 C240,210 255,145 245,90 C220,115 205,165 200,255 Z"></path>
+          <path d="M200,255 C172,195 172,125 200,70 C228,125 228,195 200,255 Z"></path>
+        </g>
+        <!-- Đài nhụy vàng -->
+        <ellipse cx="200" cy="238" rx="22" ry="8" fill="#D4A017" opacity="0.85"></ellipse>
+      </svg>
+    </div><div id="lotus-bg-wrap">
+      <svg class="lotus-svg" viewBox="0 0 400 400" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="lotusPink" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#E86F8A"></stop>
+            <stop offset="55%" stop-color="#F6B4C2"></stop>
+            <stop offset="100%" stop-color="#FFF3D6"></stop>
+          </radialGradient>
+          <radialGradient id="lotusGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE082"></stop>
+            <stop offset="100%" stop-color="#C59B27" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="165" fill="url(#lotusGold)" opacity="0.45"></circle>
+        <g class="lotus-halo" stroke="#C59B27" stroke-width="1" stroke-dasharray="4 8" fill="none" opacity="0.65">
+          <circle cx="200" cy="200" r="145"></circle>
+          <circle cx="200" cy="200" r="175"></circle>
+        </g>
+        <!-- Lá sen cách điệu phía dưới -->
+        <path d="M90,265 Q200,305 310,265 Q255,315 200,315 Q145,315 90,265 Z" fill="#6B8E6B" opacity="0.55"></path>
+        <!-- Lớp cánh sen ngoài -->
+        <g class="lotus-petals-outer" fill="url(#lotusPink)" stroke="#B84A62" stroke-width="1.2">
+          <path d="M200,255 C135,245 85,205 70,165 C115,165 160,195 200,255 Z"></path>
+          <path d="M200,255 C265,245 315,205 330,165 C285,165 240,195 200,255 Z"></path>
+          <path d="M200,255 C145,225 110,165 110,115 C150,130 180,175 200,255 Z"></path>
+          <path d="M200,255 C255,225 290,165 290,115 C250,130 220,175 200,255 Z"></path>
+        </g>
+        <!-- Lớp cánh sen giữa & nhụy trung tâm -->
+        <g class="lotus-petals-inner" fill="url(#lotusPink)" stroke="#9E334B" stroke-width="1.3">
+          <path d="M200,255 C160,210 145,145 155,90 C180,115 195,165 200,255 Z"></path>
+          <path d="M200,255 C240,210 255,145 245,90 C220,115 205,165 200,255 Z"></path>
+          <path d="M200,255 C172,195 172,125 200,70 C228,125 228,195 200,255 Z"></path>
+        </g>
+        <!-- Đài nhụy vàng -->
+        <ellipse cx="200" cy="238" rx="22" ry="8" fill="#D4A017" opacity="0.85"></ellipse>
+      </svg>
+    </div><div id="lotus-bg-wrap">
+      <svg class="lotus-svg" viewBox="0 0 400 400" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="lotusPink" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#E86F8A"></stop>
+            <stop offset="55%" stop-color="#F6B4C2"></stop>
+            <stop offset="100%" stop-color="#FFF3D6"></stop>
+          </radialGradient>
+          <radialGradient id="lotusGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE082"></stop>
+            <stop offset="100%" stop-color="#C59B27" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="165" fill="url(#lotusGold)" opacity="0.45"></circle>
+        <g class="lotus-halo" stroke="#C59B27" stroke-width="1" stroke-dasharray="4 8" fill="none" opacity="0.65">
+          <circle cx="200" cy="200" r="145"></circle>
+          <circle cx="200" cy="200" r="175"></circle>
+        </g>
+        <!-- Lá sen cách điệu phía dưới -->
+        <path d="M90,265 Q200,305 310,265 Q255,315 200,315 Q145,315 90,265 Z" fill="#6B8E6B" opacity="0.55"></path>
+        <!-- Lớp cánh sen ngoài -->
+        <g class="lotus-petals-outer" fill="url(#lotusPink)" stroke="#B84A62" stroke-width="1.2">
+          <path d="M200,255 C135,245 85,205 70,165 C115,165 160,195 200,255 Z"></path>
+          <path d="M200,255 C265,245 315,205 330,165 C285,165 240,195 200,255 Z"></path>
+          <path d="M200,255 C145,225 110,165 110,115 C150,130 180,175 200,255 Z"></path>
+          <path d="M200,255 C255,225 290,165 290,115 C250,130 220,175 200,255 Z"></path>
+        </g>
+        <!-- Lớp cánh sen giữa & nhụy trung tâm -->
+        <g class="lotus-petals-inner" fill="url(#lotusPink)" stroke="#9E334B" stroke-width="1.3">
+          <path d="M200,255 C160,210 145,145 155,90 C180,115 195,165 200,255 Z"></path>
+          <path d="M200,255 C240,210 255,145 245,90 C220,115 205,165 200,255 Z"></path>
+          <path d="M200,255 C172,195 172,125 200,70 C228,125 228,195 200,255 Z"></path>
+        </g>
+        <!-- Đài nhụy vàng -->
+        <ellipse cx="200" cy="238" rx="22" ry="8" fill="#D4A017" opacity="0.85"></ellipse>
+      </svg>
+    </div><div id="lotus-bg-wrap">
+      <svg class="lotus-svg" viewBox="0 0 400 400" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="lotusPink" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#E86F8A"></stop>
+            <stop offset="55%" stop-color="#F6B4C2"></stop>
+            <stop offset="100%" stop-color="#FFF3D6"></stop>
+          </radialGradient>
+          <radialGradient id="lotusGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE082"></stop>
+            <stop offset="100%" stop-color="#C59B27" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="165" fill="url(#lotusGold)" opacity="0.45"></circle>
+        <g class="lotus-halo" stroke="#C59B27" stroke-width="1" stroke-dasharray="4 8" fill="none" opacity="0.65">
+          <circle cx="200" cy="200" r="145"></circle>
+          <circle cx="200" cy="200" r="175"></circle>
+        </g>
+        <!-- Lá sen cách điệu phía dưới -->
+        <path d="M90,265 Q200,305 310,265 Q255,315 200,315 Q145,315 90,265 Z" fill="#6B8E6B" opacity="0.55"></path>
+        <!-- Lớp cánh sen ngoài -->
+        <g class="lotus-petals-outer" fill="url(#lotusPink)" stroke="#B84A62" stroke-width="1.2">
+          <path d="M200,255 C135,245 85,205 70,165 C115,165 160,195 200,255 Z"></path>
+          <path d="M200,255 C265,245 315,205 330,165 C285,165 240,195 200,255 Z"></path>
+          <path d="M200,255 C145,225 110,165 110,115 C150,130 180,175 200,255 Z"></path>
+          <path d="M200,255 C255,225 290,165 290,115 C250,130 220,175 200,255 Z"></path>
+        </g>
+        <!-- Lớp cánh sen giữa & nhụy trung tâm -->
+        <g class="lotus-petals-inner" fill="url(#lotusPink)" stroke="#9E334B" stroke-width="1.3">
+          <path d="M200,255 C160,210 145,145 155,90 C180,115 195,165 200,255 Z"></path>
+          <path d="M200,255 C240,210 255,145 245,90 C220,115 205,165 200,255 Z"></path>
+          <path d="M200,255 C172,195 172,125 200,70 C228,125 228,195 200,255 Z"></path>
+        </g>
+        <!-- Đài nhụy vàng -->
+        <ellipse cx="200" cy="238" rx="22" ry="8" fill="#D4A017" opacity="0.85"></ellipse>
+      </svg>
+    </div><div id="lotus-bg-wrap">
+      <svg class="lotus-svg" viewBox="0 0 400 400" xmlns="http://w3.org">
+        <defs>
+          <radialGradient id="lotusPink" cx="50%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#E86F8A"></stop>
+            <stop offset="55%" stop-color="#F6B4C2"></stop>
+            <stop offset="100%" stop-color="#FFF3D6"></stop>
+          </radialGradient>
+          <radialGradient id="lotusGold" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE082"></stop>
+            <stop offset="100%" stop-color="#C59B27" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+        <circle cx="200" cy="200" r="165" fill="url(#lotusGold)" opacity="0.45"></circle>
+        <g class="lotus-halo" stroke="#C59B27" stroke-width="1" stroke-dasharray="4 8" fill="none" opacity="0.65">
+          <circle cx="200" cy="200" r="145"></circle>
+          <circle cx="200" cy="200" r="175"></circle>
+        </g>
+        <!-- Lá sen cách điệu phía dưới -->
+        <path d="M90,265 Q200,305 310,265 Q255,315 200,315 Q145,315 90,265 Z" fill="#6B8E6B" opacity="0.55"></path>
+        <!-- Lớp cánh sen ngoài -->
+        <g class="lotus-petals-outer" fill="url(#lotusPink)" stroke="#B84A62" stroke-width="1.2">
+          <path d="M200,255 C135,245 85,205 70,165 C115,165 160,195 200,255 Z"></path>
+          <path d="M200,255 C265,245 315,205 330,165 C285,165 240,195 200,255 Z"></path>
+          <path d="M200,255 C145,225 110,165 110,115 C150,130 180,175 200,255 Z"></path>
+          <path d="M200,255 C255,225 290,165 290,115 C250,130 220,175 200,255 Z"></path>
+        </g>
+        <!-- Lớp cánh sen giữa & nhụy trung tâm -->
+        <g class="lotus-petals-inner" fill="url(#lotusPink)" stroke="#9E334B" stroke-width="1.3">
+          <path d="M200,255 C160,210 145,145 155,90 C180,115 195,165 200,255 Z"></path>
+          <path d="M200,255 C240,210 255,145 245,90 C220,115 205,165 200,255 Z"></path>
+          <path d="M200,255 C172,195 172,125 200,70 C228,125 228,195 200,255 Z"></path>
+        </g>
+        <!-- Đài nhụy vàng -->
+        <ellipse cx="200" cy="238" rx="22" ry="8" fill="#D4A017" opacity="0.85"></ellipse>
+      </svg>
+    </div><script id="nt-welcome-script">(function(){
+    if(document.getElementById('nt-welcome-overlay')) return;
+    const ov = document.createElement('div');
+    ov.id = 'nt-welcome-overlay';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at center,#7A1616 0%,#420909 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#FFF8E7;transition:opacity 0.6s ease,visibility 0.6s ease';
+    ov.innerHTML = `
+      <div style="max-width:680px;border:2px solid #C59B27;border-radius:16px;padding:38px 28px;background:rgba(44,10,10,0.65);box-shadow:0 15px 40px rgba(0,0,0,0.55);backdrop-filter:blur(6px)">
+        <div style="font-size:3rem;margin-bottom:10px;filter:drop-shadow(0 0 12px rgba(197,155,39,0.7))">🪷</div>
+        <div style="font-size:0.95rem;letter-spacing:2px;color:#E8C872;text-transform:uppercase;margin-bottom:10px;font-weight:600">Dương Cốc • Đồng Quang • Quốc Oai</div>
+        <h2 style="font-size:1.55rem;line-height:1.5;color:#FFF8E7;margin-bottom:26px;text-transform:uppercase;letter-spacing:0.5px;text-shadow:0 2px 6px rgba(0,0,0,0.4)">BẠN CÓ THỰC SỰ MUỐN XEM GIA PHẢ DÒNG HỌ NGUYỄN TÀI KHÔNG?</h2>
+        <button id="nt-enter-btn" onclick="openLoginModal()" style="background:linear-gradient(...
+ style="background:linear-gradient(135deg,#E2B842,#B88917);color:#2A1500;border:none;padding:14px 32px;font-size:1.05rem;font-weight:700;border-radius:50px;cursor:pointer;box-shadow:0 6px 20px rgba(197,155,39,0.45);transition:transform 0.2s,box-shadow 0.2s;text-transform:uppercase;letter-spacing:0.5px">
+          📜 Có, Vào Xem Gia Phả Chính Thức
+        </button>
+      </div>
+    `;
+    document.body.appendChild(ov);
+
+      const btn = document.getElementById('nt-enter-btn');
+      btn.onmouseover = () => { btn.style.transform = 'scale(1.05)'; };
+      btn.onmouseout = () => { btn.style.transform = 'scale(1)'; };
+      btn.onclick = () => { openLoginModal(); };
+      
+  })();</script><script id="photo-store" type="application/json">{"📜 Tiểu Sử & Ghi Chú Chi TiếtThành viên: Cụ ông Nguyễn Quý Công (Hiệu Phúc Thiện) (Đời 1Nguồn cội chung)Chưa có ảnh🖼️ Ảnh đại diện thành viên:Xóa ảnhĐóng💾 Lưu tiểu sử":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCACUAPMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5UooooAKKKKACiiigAooooAKKKKAClWlpVoASilxS4oAbS4pcUYoAbRTsUYoAbRSsKSgBtFOptABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABTqKRaAFpwFAFSqM0AN207ZUiJUipQBBspfLqxs9qlNpKLYXBT92X2A+9AFHZTGFWcUjCgCtTWFTOKY1AEVFKwpKAG0U6m0AFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABTqbSrQA6nqKYtSLQA5RUyJTUFWEFAAqZap4oSamghzWrbWm7tQBmpbn0rtr3Q/L+GdjcbPn83zSfqazYbAkV7DrujAfDr7Nj5oLaM/jxQB87PbkVWeEiuqubHFZVzbkdqAMRhULir80eKquKAKrCo2qw1QuKAGU2nUUANooooAKKKKACiiigAooooAKKKKACiiigAooooAKetMp9ACrUq1EtTJQBYQVbt0yaqpWjaD5qANKxgyV4rpdPst+0AVlaXHmuz0SDLLQBZ0zR/PaJMdTtr2fW7APol5Hjgwvxj2rm/C1gklxbdP8AWCvT7+yzZzp6xuP0oA+W9SsNjMMVy+o2u0txXqniG0RCa4LV46AOIu48GsyUfNW7fp8zVjzD5qAKL1C1WZartQBHTWpzU1qAEooooAKKKKACiiigAooooAKKKKACiiigAooooAKfTKdQBItTJVdalWgC4lX7Q/NWbEauW780AdVpR5FdtokgRlOa8806fBHNdRpd7jbzxQB7Z4KuBJqFmmesgr1SW4imea3BzKg5FeDfDi/H/CS2Jc/JHmV/oAa7Dwz4piuvFrB3/wBa5XrxzQBwviGdCSB/u1wOrP8ANXReJLow6jeRE48maSI/gSK4nUrrPegDEvz87VjTferQu5slqy5DQBBLVd+tSymoWNADGprU6koAbRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAU6m09ELthAW+lAAppwOav2ekyznMh8tP1rYt/Dls4+eaf8MUAc6j1Yjkwa6H/hFIXGIbuRPqoP+FMl8I3qL+4ngmH4oaAKdrcYPBrotOjv3ZfLtrk/9szU2h6bZ6Xs+1W/nT5+/KOh9q7iDxGO5NAGHYvqlgJpVtLpB5e0vs6A9anhfWLKRLhLO6RiQqHy+9dNDrsR6vUja/FsA8z5qAOE8Rvqc19d3l1Z3KLNIXJ8s4yetcjeXeXYb/mHUdxXsEmup8wMmc1g6wdP1GJ47q3jdT3HBH0NAHk001U3etTXtKfTnZ4XM1sT8j9x7GqUOm3k8XmJFhPV+KAKJOTircGl3c43LHsX1fitvR9K+z/vJtjS9u4FXrh/LTk/LQBy13pslvF5m9Hx1AFZ1a+rXZdjGn3e5rIoAKKKKACiiigAooooAKKKKACirC25PUgVILUepoAp07FXVgjHbJ96kUAdABQBSWBz2/OpUtDu+Zvyq4uBS5oASG0iHUZ+tW12IOABUCPS5oAvwTYxWjDdCsFDtqxGTQB0tvdD1rQtr0buorl4iaspI6EYoA7P9xcRbJgHQ9c1m3egP8z6beFG/uScj86z7a+NXY9Rw3JxQBmT2Guwt/qPMX1jcGoHGtocvZTfl/8AXro11IH+Oj+0h60AclPfX8bfvLedCPVDVY6zJu2OT7g12TX4K9aqTwwXUeZkhKP6oKAOVa8kmZUTLkngYzWz5MkyKbojI7DpUiWtvYLmFEQe3X86p398iLgH5qAH3M8cCN0rnr++LhueKZeXRm3FzhayppPMf/Z7CgBjsSxPrTaKKACiiigAooooAKKKKACiiigDToopGNABUlQ78UnmUASs9JuqBpKbvoAs76k8yqW+jfQBd82pI7ms7dQr0AbcdxVlZiV+T71c+spWp4rrZ3oA283m7hAfqcUPNeJ1jz9DWdHf4/jq3DfZ75oAGv3j4kQofpT01THUlql85JBlwDVW4SD0SgCx9v39DUwvJAnAJFYMxiBwmd31qtknoTtoA273VP3bAnn0rMmuDJkvwB3qo8iR8Dk1A8hfrQATyGR89uwqKiigAooooAKKKKACiiigAooooAKKKKAL7PTGc0nJpr4A5OKABjzSdaZ5mOgppctQA8kDrRvA6VDRQA8uc9aTPvTaKAHhytO831UVFRQBY8xD1yKcCD0IqrRQBaxipEOw8Gqm8jpxTxJ65oA04rrCYJ5pk0+/oaoeYn+1TXkPQcCgCUzAdOTUTyu/eoqKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCZnJb0+lR0UUANooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/9k="}</script><script id="nt-photo-v5">(function(){
+    const getStore = () => {
+      let data = {};
+      const dom = document.getElementById('photo-store');
+      if(dom && dom.textContent) try{ Object.assign(data, JSON.parse(dom.textContent)); }catch(e){}
+      try{ Object.assign(data, JSON.parse(localStorage.getItem('ntPhotosV5') || '{}')); }catch(e){}
+      return data;
+    };
+
+    const saveStore = (data) => {
+      localStorage.setItem('ntPhotosV5', JSON.stringify(data));
+      let dom = document.getElementById('photo-store');
+      if(!dom){
+        dom = document.createElement('script');
+        dom.id = 'photo-store';
+        dom.type = 'application/json';
+        document.body.appendChild(dom);
+      }
+      dom.textContent = JSON.stringify(data);
+    };
+
+    const setupPhotoBox = () => {
+      const box = document.querySelector('#bioModal .modal') || document.querySelector('.modal');
+      if(!box || !box.innerText.includes('Tiểu Sử') || document.getElementById('pBoxV5')) return;
+      const ta = box.querySelector('textarea');
+      if(!ta) return;
+
+      const wrap = document.createElement('div');
+      wrap.id = 'pBoxV5';
+      wrap.style.cssText = 'display:flex;gap:14px;align-items:center;background:#FAF6F0;padding:12px;border:1px solid #E2D5C3;border-radius:8px;margin-bottom:12px';
+      wrap.innerHTML = '<img id="pImgV5" style="width:96px;height:115px;object-fit:cover;border:2px solid #C59B27;border-radius:6px;display:none"/><div id="pNoV5" style="width:96px;height:115px;border:2px dashed #C59B27;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#777;text-align:center;flex-shrink:0">Chưa có ảnh</div><div style="flex:1"><div style="font-weight:700;color:#5e1111;margin-bottom:6px">🖼️ Ảnh đại diện thành viên:</div><input type="file" id="pFileV5" accept="image/*" style="font-size:13px;width:100%;margin-bottom:6px"/><button type="button" id="pDelV5" class="btn btn-del" style="display:none">Xóa ảnh</button></div>';
+      ta.parentElement.insertBefore(wrap, ta);
+
+      const getMemberKey = () => {
+        const lbl = document.getElementById('bioMemberLabel') || Array.from(box.querySelectorAll('label, div, p')).find(el => el.innerText.includes('Thành viên:'));
+        return lbl ? lbl.innerText.replace(/\s+/g, ' ').trim() : 'member_unknown';
+      };
+
+      const renderPreview = (src) => {
+        const im = document.getElementById('pImgV5'), no = document.getElementById('pNoV5'), dl = document.getElementById('pDelV5');
+        if(src){ im.src = src; im.style.display = 'block'; no.style.display = 'none'; dl.style.display = 'inline-block'; }
+        else { im.src = ''; im.style.display = 'none'; no.style.display = 'flex'; dl.style.display = 'none'; }
+      };
+
+      const refreshCurrentMember = () => {
+        const inp = document.getElementById('pFileV5');
+        if(inp) inp.value = '';
+        const store = getStore();
+        renderPreview(store[getMemberKey()] || '');
+      };
+
+      document.getElementById('pDelV5').onclick = () => {
+        const store = getStore();
+        delete store[getMemberKey()];
+        saveStore(store);
+        refreshCurrentMember();
+      };
+
+      document.getElementById('pFileV5').onchange = (e) => {
+        const file = e.target.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 260 / img.width);
+            c.width = img.width * scale;
+            c.height = img.height * scale;
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            const base64 = c.toDataURL('image/jpeg', 0.82);
+            const store = getStore();
+            store[getMemberKey()] = base64;
+            saveStore(store);
+            renderPreview(base64);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      document.body.addEventListener('click', (e) => {
+        if(e.target.closest('.bio-link')) setTimeout(refreshCurrentMember, 30);
+      });
+      refreshCurrentMember();
+    };
+
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPhotoBox);
+    else setupPhotoBox();
+  })();</script>
+<!-- CỬA SỔ ĐĂNG NHẬP -->
+<div id="loginModal" class="auth-overlay" style="display: none;">
+  <div class="auth-box">
+    <h3>ĐĂNG NHẬP HỆ THỐNG GIA PHẢ</h3>
+    <p style="font-size: 13px; color: #ddd;">Vui lòng nhập tài khoản để tiếp tục</p>
+    <input type="text" id="loginUsername" placeholder="Người đăng nhập (Tên tài khoản)" />
+    <input type="password" id="loginPassword" placeholder="Mật khẩu đăng nhập" />
+    <p id="loginError" style="color: #ff6b6b; font-size: 13px; display: none;">Sai tên đăng nhập hoặc mật khẩu!</p>
+    <div class="auth-actions">
+      <button onclick="handleLogin()" class="btn-gold">Đăng nhập</button>
+      <button onclick="closeLoginModal()" class="btn-cancel">Hủy</button>
+    </div>
+  </div>
+</div>
+
+<!-- THANH CÔNG CỤ NGƯỜI DÙNG (HIỆN SAU KHI ĐĂNG NHẬP) -->
+  <!-- THANH CÔNG CỤ NGƯỜI DÙNG (HIỆN SAU KHI ĐĂNG NHẬP) -->
+<div id="userToolbar" style="display: none; position: fixed; top: 10px; right: 15px; z-index: 99999; background: #2c0707; color: #f5d061; padding: 8px 15px; border-radius: 8px; border: 1px solid #d4af37; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+  <span>Xin chào, <strong id="currentUserDisplay"></strong></span> |
+  <button id="btnManageUsers" onclick="openUserModal()" style="display: none; background: #d4af37; color: #000; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold;">Quản lý User & Phân quyền</button>
+  <button onclick="openChangePassModal()" style="background: #3d5a80; color: #fff; border: 1px solid #d4af37; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-left: 5px;">Đổi mật khẩu</button>
+  <button onclick="handleLogout()" style="background: #8b0000; color: #fff; border: 1px solid #d4af37; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-left: 5px;">Đăng xuất</button>
+</div>
+
+<!-- CỬA SỔ TỰ ĐỔI MẬT KHẨU (DÀNH CHO MỌI USER) -->
+<div id="changePassModal" class="auth-overlay" style="display: none;">
+  <div class="auth-box">
+    <h3>ĐỔI MẬT KHẨU CÁ NHÂN</h3>
+    <input type="password" id="oldPassword" placeholder="Nhập mật khẩu hiện tại" />
+    <input type="password" id="newUserPassword" placeholder="Nhập mật khẩu mới" />
+    <input type="password" id="confirmNewPassword" placeholder="Nhập lại mật khẩu mới" />
+    <p id="changePassMsg" style="font-size: 13px; display: none; margin: 5px 0;"></p>
+    <div class="auth-actions">
+      <button onclick="handleChangePassword()" class="btn-gold">Lưu mật khẩu</button>
+      <button onclick="document.getElementById('changePassModal').style.display='none'" class="btn-cancel">Hủy</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- CỬA SỔ QUẢN LÝ & PHÂN QUYỀN USER (CHỈ DÀNH CHO ADMIN) -->
+<div id="userManageModal" class="auth-overlay" style="display: none;">
+  <div class="auth-box" style="width: 500px; max-width: 95%;">
+    <h3>QUẢN LÝ USER & PHÂN QUYỀN</h3>
+    <div style="text-align: left; background: rgba(0,0,0,0.3); padding: 12px; border-radius: 6px; margin-bottom: 15px;">
+      <h4 style="margin-top: 0; color: #f5d061;">Thêm User mới</h4>
+      <input type="text" id="newUsername" placeholder="Tên đăng nhập mới" />
+      <input type="text" id="newPassword" placeholder="Mật khẩu" />
+      <div style="margin: 8px 0; font-size: 14px;">
+        <label><input type="checkbox" id="permView" checked disabled> Xem</label> &nbsp;
+        <label><input type="checkbox" id="permAdd"> Thêm</label> &nbsp;
+        <label><input type="checkbox" id="permEdit"> Sửa</label> &nbsp;
+        <label><input type="checkbox" id="permDelete"> Xóa</label>
+      </div>
+      <button onclick="addNewUser()" class="btn-gold" style="width: 100%; margin-top: 5px;">+ Tạo User & Cấp quyền</button>
+    </div>
+<button onclick="exportHtmlWithUsers()" class="btn-gold" style="background: #2e7d32; color: #fff; margin-top: 8px; width: 100%;">💾 Xuất file HTML mới (Để gửi Zalo/Email)</button>
+
+
+    <div style="text-align: left; max-height: 200px; overflow-y: auto;">
+      <h4 style="margin-top: 0; color: #f5d061;">Danh sách tài khoản hiện có</h4>
+      <table style="width: 100%; border-collapse: collapse; font-size: 13px; color: #fff;">
+        <thead>
+          <tr style="border-bottom: 1px solid #d4af37;">
+            <th style="padding: 5px;">Tài khoản</th>
+            <th style="padding: 5px;">Quyền hạn</th>
+            <th style="padding: 5px;">Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="userListTable"></tbody>
+      </table>
+    </div>
+    <div class="auth-actions" style="margin-top: 15px;">
+      <button onclick="document.getElementById('userManageModal').style.display='none'" class="btn-cancel">Đóng</button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .auth-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8); z-index: 999999;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .auth-box {
+    background: #3d0c0c; border: 2px solid #d4af37; border-radius: 12px;
+    padding: 25px; width: 350px; text-align: center; color: #fff;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.4); font-family: sans-serif;
+  }
+  .auth-box h3 { color: #f5d061; margin-top: 0; }
+  .auth-box input[type="text"], .auth-box input[type="password"] {
+    width: 92%; padding: 10px; margin: 8px 0; border-radius: 6px;
+    border: 1px solid #d4af37; background: #260505; color: #fff;
+  }
+  .auth-actions { margin-top: 15px; display: flex; justify-content: center; gap: 10px; }
+  .btn-gold {
+    background: linear-gradient(to bottom, #f5d061, #c59b27); color: #260505;
+    border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer;
+  }
+  .btn-cancel {
+    background: transparent; color: #ddd; border: 1px solid #888;
+    padding: 10px 20px; border-radius: 6px; cursor: pointer;
+  }
+</style>
+<script>
+  // 1. Khởi tạo tài khoản Admin mặc định: Nguyen_Tai_Thanh
+  const DEFAULT_ADMIN = {
+    username: "Nguyen_Tai_Thanh",
+    password: "123456789",
+    isAdmin: true,
+    permissions: { view: true, add: true, edit: true, delete: true }
+  };
+
+    function getUsers() {
+    try {
+      let users = JSON.parse(localStorage.getItem("gp_users"));
+      if (!users || users.length === 0) {
+        users = [DEFAULT_ADMIN];
+        localStorage.setItem("gp_users", JSON.stringify(users));
+      }
+      return users;
+    } catch (e) {
+      return [DEFAULT_ADMIN];
+    }
+  }
+
+
+  let currentUser = null;
+
+  // 2. Mở cửa sổ đăng nhập khi bấm nút "CÓ, VÀO XEM GIA PHẢ CHÍNH THỨC"
+  function openLoginModal() {
+    document.getElementById("loginModal").style.display = "flex";
+    document.getElementById("loginError").style.display = "none";
+  }
+
+  function closeLoginModal() {
+    document.getElementById("loginModal").style.display = "none";
+  }
+
+  // 3. Xử lý kiểm tra đăng nhập
+  function handleLogin() {
+    const u = document.getElementById("loginUsername").value.trim();
+    const p = document.getElementById("loginPassword").value.trim();
+    const users = getUsers();
+    const found = users.find(acc => acc.username === u && acc.password === p);
+
+    if (found) {
+      currentUser = found;
+      closeLoginModal();
+      enterGenealogyPage();
+    } else {
+      document.getElementById("loginError").style.display = "block";
+    }
+  }
+
+  // 4. Vào trang gia phả và áp dụng quyền hạn
+ function enterGenealogyPage() {
+  // Ẩn màn hình chào mừng của bạn
+  const welcomeEl = document.getElementById("nt-welcome-overlay");
+  if (welcomeEl) welcomeEl.style.display = "none";
+
+  // Hiện thanh công cụ User
+  document.getElementById("userToolbar").style.display = "block";
+  document.getElementById("currentUserDisplay").innerText = currentUser.username;
+
+  // Hiện nút Quản lý User nếu là Nguyen_Tai_Thanh (Admin)
+  document.getElementById("btnManageUsers").style.display = currentUser.isAdmin ? "inline-block" : "none";
+
+  applyPermissions(currentUser.permissions);
+}
+
+
+  // 5. Ẩn/Hiện các nút Thêm, Sửa, Xóa dựa theo quyền của User
+      function applyPermissions(perms) {
+    const updatePermissions = () => {
+      // 1. Ẩn/hiện các nút "+ Thêm thành viên", "Sửa", "Xóa" (kể cả có kèm biểu tượng)
+      document.querySelectorAll("button").forEach(btn => {
+        if (btn.closest("#userManageModal") || btn.closest("#userToolbar")) return;
+        const txt = btn.innerText.trim();
+        if (txt.includes("Thêm thành viên")) btn.style.display = perms.add ? "inline-block" : "none";
+        if (txt.includes("Sửa")) btn.style.display = perms.edit ? "inline-block" : "none";
+        if (txt.includes("Xóa")) btn.style.display = perms.delete ? "inline-block" : "none";
+      });
+
+      // 2. Khóa không cho sửa Tiểu sử & Ghi chú nếu không có quyền "Sửa"
+      document.querySelectorAll("textarea, input[type='text']").forEach(el => {
+        if (el.closest("#loginModal") || el.closest("#userManageModal")) return;
+        // Giữ nguyên ô tìm kiếm thành viên để người chỉ có quyền Xem vẫn tìm được tên
+        if (el.placeholder && el.placeholder.includes("Tìm theo tên")) return;
+        el.readOnly = !perms.edit;
+        el.disabled = !perms.edit;
+      });
+    };
+
+    updatePermissions();
+    setInterval(updatePermissions, 400);
+  }
+
+  function handleLogout() {
+    currentUser = null;
+    location.reload(); // Tải lại trang để quay về màn hình chào mừng
+  }
+
+  // 6. Quản lý & Cấp quyền User (Admin)
+  function openUserModal() {
+    document.getElementById("userManageModal").style.display = "flex";
+    renderUserTable();
+  }
+
+  function addNewUser() {
+    const username = document.getElementById("newUsername").value.trim();
+    const password = document.getElementById("newPassword").value.trim();
+    if (!username || !password) return alert("Vui lòng nhập đủ tên và mật khẩu!");
+
+    const users = getUsers();
+    if (users.some(u => u.username === username)) return alert("Tên đăng nhập đã tồn tại!");
+
+    users.push({
+      username,
+      password,
+      isAdmin: false,
+      permissions: {
+        view: true,
+        add: document.getElementById("permAdd").checked,
+        edit: document.getElementById("permEdit").checked,
+        delete: document.getElementById("permDelete").checked
+      }
+    });
+
+    localStorage.setItem("gp_users", JSON.stringify(users));
+    document.getElementById("newUsername").value = "";
+    document.getElementById("newPassword").value = "";
+    renderUserTable();
+  }
+
+  function deleteUser(username) {
+    if (username === "Nguyen_Tai_Thanh") return;
+    let users = getUsers().filter(u => u.username !== username);
+    localStorage.setItem("gp_users", JSON.stringify(users));
+    renderUserTable();
+  }
+
+  function renderUserTable() {
+    const users = getUsers();
+    const tbody = document.getElementById("userListTable");
+    tbody.innerHTML = "";
+    users.forEach(u => {
+      const p = u.permissions;
+      const permText = [
+        p.view ? "Xem" : "",
+        p.add ? "Thêm" : "",
+        p.edit ? "Sửa" : "",
+        p.delete ? "Xóa" : ""
+      ].filter(Boolean).join(", ");
+
+      tbody.innerHTML += `
+        <tr style="border-bottom: 1px solid #555;">
+          <td style="padding: 6px;">${u.username} ${u.isAdmin ? "(Admin)" : ""}</td>
+          <td style="padding: 6px;">${permText}</td>
+          <td style="padding: 6px;">
+            ${u.isAdmin ? "Mặc định" : `<button onclick="deleteUser('${u.username}')" style="background:#a00; color:#fff; border:none; padding:3px 7px; border-radius:3px; cursor:pointer;">Xóa</button>`}
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  // 7. Chức năng tự đổi mật khẩu của từng User
+  function openChangePassModal() {
+    document.getElementById("oldPassword").value = "";
+    document.getElementById("newUserPassword").value = "";
+    document.getElementById("confirmNewPassword").value = "";
+    document.getElementById("changePassMsg").style.display = "none";
+    document.getElementById("changePassModal").style.display = "flex";
+  }
+
+  function handleChangePassword() {
+    const oldP = document.getElementById("oldPassword").value.trim();
+    const newP = document.getElementById("newUserPassword").value.trim();
+    const confirmP = document.getElementById("confirmNewPassword").value.trim();
+    const msgEl = document.getElementById("changePassMsg");
+
+    msgEl.style.display = "block";
+    msgEl.style.color = "#ff6b6b";
+
+    if (!oldP || !newP || !confirmP) {
+      msgEl.innerText = "Vui lòng nhập đầy đủ các ô!";
+      return;
+    }
+    if (oldP !== currentUser.password) {
+      msgEl.innerText = "Mật khẩu hiện tại không đúng!";
+      return;
+    }
+    if (newP !== confirmP) {
+      msgEl.innerText = "Mật khẩu mới nhập lại không khớp!";
+      return;
+    }
+
+    // Cập nhật mật khẩu mới vào danh sách
+    let users = getUsers();
+    const idx = users.findIndex(u => u.username === currentUser.username);
+    if (idx !== -1) {
+      users[idx].password = newP;
+      currentUser.password = newP;
+      localStorage.setItem("gp_users", JSON.stringify(users));
+      
+      msgEl.style.color = "#4ade80";
+      msgEl.innerText = "Đổi mật khẩu thành công!";
+      setTimeout(() => {
+        document.getElementById("changePassModal").style.display = "none";
+      }, 1200);
+    }
+  }
+  // 8. Tự động ghi cứng danh sách User hiện tại vào file HTML và tải về
+  function exportHtmlWithUsers() {
+    const currentUsers = getUsers();
+    const usersJson = JSON.stringify(currentUsers, null, 2);
+
+    // Lấy toàn bộ nội dung HTML hiện tại của trang
+    let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+    // Tìm và thay thế mảng HARDCODED_USERS (hoặc DEFAULT_ADMIN) bằng danh sách User mới nhất
+    const regexHardcoded = /const HARDCODED_USERS = \[[\s\S]*?\];/;
+    const regexDefault = /const DEFAULT_ADMIN = \{[\s\S]*?\};/;
+
+    if (regexHardcoded.test(fullHtml)) {
+      fullHtml = fullHtml.replace(regexHardcoded, `const HARDCODED_USERS = ${usersJson};`);
+    } else if (regexDefault.test(fullHtml)) {
+      // Nếu file vẫn đang dùng cấu trúc DEFAULT_ADMIN cũ, tự động nâng cấp lên HARDCODED_USERS
+      const newBlock = `const HARDCODED_USERS = ${usersJson};\n  const DEFAULT_ADMIN = HARDCODED_USERS[0];`;
+      fullHtml = fullHtml.replace(regexDefault, newBlock);
+      fullHtml = fullHtml.replace(/\[DEFAULT_ADMIN\]/g, "HARDCODED_USERS");
+    }
+
+    // Tạo file tải về máy
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Gia_Pha_Ho_Nguyen_Tai_Gui_Nguoi_Than.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    alert("Đã xuất file Gia_Pha_Ho_Nguyen_Tai_Gui_Nguoi_Than.html thành công! Bạn có thể gửi file này qua Zalo/Email.");
+  }
+
+</script>
+    <!-- HÌNH NỀN BÔNG SEN HỒNG TRUYỀN THỐNG MẬP MẠP -->
+<div class="lotus-watermark-bg">
+  <svg viewBox="0 0 240 180" xmlns="http://w3.org">
+    <defs>
+      <!-- Chuyển sắc hồng sen tự nhiên từ gốc cánh lên đầu cánh -->
+      <linearGradient id="lotusPinkOuter" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#f8bbd0" />
+        <stop offset="65%" stop-color="#f06292" />
+        <stop offset="100%" stop-color="#d81b60" />
+      </linearGradient>
+      <linearGradient id="lotusPinkInner" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#fce4ec" />
+        <stop offset="55%" stop-color="#ec407a" />
+        <stop offset="100%" stop-color="#ad1457" />
+      </linearGradient>
+    </defs>
+
+    <g stroke="#ad1457" stroke-width="1.3" stroke-linejoin="round">
+      <!-- Lớp cánh sen ngoài cùng (xòe rộng, bầu bĩnh) -->
+      <path d="M120 152 C55 155 12 122 10 85 C48 80 88 105 120 152 Z" fill="url(#lotusPinkOuter)" opacity="0.65"/>
+      <path d="M120 152 C185 155 228 122 230 85 C192 80 152 105 120 152 Z" fill="url(#lotusPinkOuter)" opacity="0.65"/>
+
+      <!-- Lớp cánh sen giữa (mập mạp, ôm trọn đài hoa) -->
+      <path d="M120 152 C60 140 28 92 42 46 C78 60 104 98 120 152 Z" fill="url(#lotusPinkOuter)" opacity="0.8"/>
+      <path d="M120 152 C180 140 212 92 198 46 C162 60 136 98 120 152 Z" fill="url(#lotusPinkOuter)" opacity="0.8"/>
+
+      <!-- Lớp cánh sen trong (tròn đầy, chụm búp) -->
+      <path d="M120 152 C76 128 60 72 80 26 C104 52 114 95 120 152 Z" fill="url(#lotusPinkInner)" opacity="0.9"/>
+      <path d="M120 152 C164 128 180 72 160 26 C136 52 126 95 120 152 Z" fill="url(#lotusPinkInner)" opacity="0.9"/>
+
+      <!-- Cánh sen trung tâm (búp sen mập mạp, nhọn đầu nhẹ) -->
+      <path d="M120 152 C92 112 92 55 120 14 C148 55 148 112 120 152 Z" fill="url(#lotusPinkInner)"/>
+
+      <!-- Đài sen xanh lục bảo mềm mại bên dưới -->
+      <path d="M82 155 Q120 172 158 155 Q120 161 82 155 Z" fill="#4caf50" stroke="#2e7d32" opacity="0.85"/>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .lotus-watermark-bg {
+    position: fixed;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 520px;
+    max-width: 88vw;
+    opacity: 0.14; /* Độ mờ vừa vặn cho sắc hồng nổi nhẹ trên nền giấy ấm */
+    pointer-events: none;
+    z-index: 999;
+  }
+  .lotus-watermark-bg svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+
+</style>
+
+   </body></html>
