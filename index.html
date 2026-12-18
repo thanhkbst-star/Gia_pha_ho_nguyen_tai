@@ -2126,7 +2126,7 @@ Cuốn gia phả này được biên soạn tường minh với tâm nguyện gi
   <div class="auth-box">
     <h3>ĐĂNG NHẬP HỆ THỐNG GIA PHẢ</h3>
     <p style="font-size: 13px; color: #ddd;">Vui lòng nhập tài khoản để tiếp tục</p>
-    <input type="text" id="loginUsername" placeholder="Người đăng nhập (Tên tài khoản)">
+    <select id="loginUsername" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #d4af37; background: rgba(0,0,0,0.6); color: #fff; font-size: 14px;"></select>
     <input type="password" id="loginPassword" placeholder="Mật khẩu đăng nhập">
     <p id="loginError" style="color: rgb(255, 107, 107); font-size: 13px; display: none;">Sai tên đăng nhập hoặc mật khẩu!</p>
     <div class="auth-actions">
@@ -2496,8 +2496,6 @@ Cuốn gia phả này được biên soạn tường minh với tâm nguyện gi
     errEl.style.display = "block";
   }
 }
-
-
 
   // 4. Vào trang gia phả và áp dụng quyền hạn
  function enterGenealogyPage() {
@@ -3061,6 +3059,28 @@ function xuatGiaPhaWord() {
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
+// Tự động nạp danh sách tài khoản vào ô chọn đăng nhập
+function napGoiYUser() {
+    const selectEl = document.getElementById('loginUsername');
+    if (!selectEl || typeof getUsers !== 'function') return;
+
+    const dsUser = getUsers() || [];
+    selectEl.innerHTML = '<option value="">-- Chọn người đăng nhập --</option>' + 
+        dsUser.map(u => 
+            `<option value="${u.username}" style="background: #2c0707; color: #fff;">${u.username}${u.name ? ' - ' + u.name : ''} (${u.role || 'Thành viên'})</option>`
+        ).join('');
+}
+
+window.addEventListener('DOMContentLoaded', napGoiYUser);
+document.addEventListener('click', function(e) {
+    if (e.target && e.target.id === 'loginUsername' && e.target.options.length <= 1) {
+        napGoiYUser();
+    }
+});
+
+
+
 </script>
 
    </body></html>
